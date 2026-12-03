@@ -1,0 +1,574 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsn(usn) {
+      return usn is string && usn.size() >= 6 && usn.size() <= 20 && usn.matches('^[A-Z0-9]+$');
+    }
+
+    function isValidSemesterId(semId) {
+      return semId is string && semId.matches('^[1-8]$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'ssantoshy51@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isFaculty() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'faculty';
+    }
+
+    function userAssignedSections() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.assignedSections;
+    }
+
+    function parentStudentExists(studentId) {
+      return exists(/databases/$(database)/documents/students/$(studentId));
+    }
+
+    function parentStudentSection(studentId) {
+      return get(/databases/$(database)/documents/students/$(studentId)).data.section;
+    }
+
+    function canAccessStudentSubcollection(studentId) {
+      return isValidUsn(studentId) && parentStudentExists(studentId) && (
+        isAdmin() ||
+        (isFaculty() && parentStudentSection(studentId) in userAssignedSections())
+      );
+    }
+
+    function isValidSectionsList(sections) {
+      return sections is list &&
+        sections.size() <= 3 &&
+        sections.hasOnly(['A', 'B', 'C']) &&
+        (sections.size() == 0 || sections[0] is string);
+    }
+
+    function isValidUserProfile(data, targetUid) {
+      return data.keys().hasAll([
+          'uid',
+          'name',
+          'email',
+          'role',
+          'assignedSections',
+          'branch',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'name',
+          'email',
+          'role',
+          'assignedSections',
+          'branch',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == targetUid &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 120 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.role in ['admin', 'faculty'] &&
+        isValidSectionsList(data.assignedSections) &&
+        data.branch == 'CSE' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudent(data, targetUsn) {
+      return data.keys().hasAll([
+          'usn',
+          'name',
+          'email',
+          'phone',
+          'branch',
+          'scheme',
+          'admissionYear',
+          'currentSemester',
+          'section',
+          'status',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'usn',
+          'name',
+          'email',
+          'phone',
+          'branch',
+          'scheme',
+          'admissionYear',
+          'currentSemester',
+          'section',
+          'status',
+          'archiveReason',
+          'archivedBy',
+          'archivedAt',
+          'restoredBy',
+          'restoredAt',
+          'historicalCgpa',
+          'historicalSgpa',
+          'historicalAttendance',
+          'historicalBacklogs',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidUsn(data.usn) &&
+        data.usn == targetUsn &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 120 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.phone is string &&
+        data.phone.size() >= 10 &&
+        data.phone.size() <= 15 &&
+        data.phone.matches('^[0-9+\\-\\s]+$') &&
+        data.branch == 'CSE' &&
+        data.scheme == 'VTU 2022' &&
+        data.admissionYear is int &&
+        data.admissionYear >= 2018 &&
+        data.admissionYear <= 2030 &&
+        data.currentSemester is int &&
+        data.currentSemester >= 1 &&
+        data.currentSemester <= 8 &&
+        data.section in ['A', 'B', 'C'] &&
+        data.status in ['active', 'archived'] &&
+        (!('archiveReason' in data) || (data.archiveReason is string && data.archiveReason.size() <= 300)) &&
+        (!('archivedBy' in data) || isValidId(data.archivedBy)) &&
+        (!('archivedAt' in data) || data.archivedAt is timestamp) &&
+        (!('restoredBy' in data) || isValidId(data.restoredBy)) &&
+        (!('restoredAt' in data) || data.restoredAt is timestamp) &&
+        (!('historicalCgpa' in data) || (data.historicalCgpa is number && data.historicalCgpa >= 0 && data.historicalCgpa <= 10)) &&
+        (!('historicalSgpa' in data) || (data.historicalSgpa is number && data.historicalSgpa >= 0 && data.historicalSgpa <= 10)) &&
+        (!('historicalAttendance' in data) || (data.historicalAttendance is number && data.historicalAttendance >= 0 && data.historicalAttendance <= 100)) &&
+        (!('historicalBacklogs' in data) || (data.historicalBacklogs is int && data.historicalBacklogs >= 0 && data.historicalBacklogs <= 30)) &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSemesterRecord(data, targetUsn, semId) {
+      return data.keys().hasAll([
+          'usn',
+          'semester',
+          'academicYear',
+          'sgpa',
+          'cgpaAtPoint',
+          'attendance',
+          'backlogs',
+          'creditsEarned',
+          'dataSource',
+          'subjects',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'usn',
+          'semester',
+          'academicYear',
+          'sgpa',
+          'cgpaAtPoint',
+          'attendance',
+          'backlogs',
+          'creditsEarned',
+          'dataSource',
+          'subjects',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidUsn(data.usn) &&
+        data.usn == targetUsn &&
+        data.semester is int &&
+        data.semester >= 1 &&
+        data.semester <= 8 &&
+        string(data.semester) == semId &&
+        data.academicYear is string &&
+        data.academicYear.size() >= 4 &&
+        data.academicYear.size() <= 20 &&
+        data.sgpa is number &&
+        data.sgpa >= 0 &&
+        data.sgpa <= 10 &&
+        data.cgpaAtPoint is number &&
+        data.cgpaAtPoint >= 0 &&
+        data.cgpaAtPoint <= 10 &&
+        data.attendance is number &&
+        data.attendance >= 0 &&
+        data.attendance <= 100 &&
+        data.backlogs is int &&
+        data.backlogs >= 0 &&
+        data.backlogs <= 20 &&
+        data.creditsEarned is int &&
+        data.creditsEarned >= 0 &&
+        data.creditsEarned <= 40 &&
+        data.dataSource in ['official', 'demo-seeded'] &&
+        data.subjects is list &&
+        data.subjects.size() >= 1 &&
+        data.subjects.size() <= 12 &&
+        data.subjects[0] is map &&
+        isValidId(data.updatedBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFacultyIntervention(data, targetUsn) {
+      return data.keys().hasAll([
+          'usn',
+          'semester',
+          'counsellingDate',
+          'followUpDate',
+          'remarks',
+          'improvementPlan',
+          'status',
+          'performanceAfter',
+          'facultyUid',
+          'facultyName',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'usn',
+          'semester',
+          'counsellingDate',
+          'followUpDate',
+          'remarks',
+          'improvementPlan',
+          'status',
+          'performanceAfter',
+          'facultyUid',
+          'facultyName',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidUsn(data.usn) &&
+        data.usn == targetUsn &&
+        data.semester is int &&
+        data.semester >= 1 &&
+        data.semester <= 8 &&
+        data.counsellingDate is string &&
+        data.counsellingDate.size() >= 8 &&
+        data.counsellingDate.size() <= 20 &&
+        data.followUpDate is string &&
+        data.followUpDate.size() >= 8 &&
+        data.followUpDate.size() <= 20 &&
+        data.remarks is string &&
+        data.remarks.size() >= 3 &&
+        data.remarks.size() <= 600 &&
+        data.improvementPlan is string &&
+        data.improvementPlan.size() >= 3 &&
+        data.improvementPlan.size() <= 600 &&
+        data.status in ['Scheduled', 'In Progress', 'Completed', 'Follow-Up Needed'] &&
+        data.performanceAfter is string &&
+        data.performanceAfter.size() <= 400 &&
+        isValidId(data.facultyUid) &&
+        data.facultyName is string &&
+        data.facultyName.size() >= 1 &&
+        data.facultyName.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+          'usn',
+          'studentName',
+          'action',
+          'reason',
+          'adminUid',
+          'adminName',
+          'adminEmail',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'usn',
+          'studentName',
+          'action',
+          'reason',
+          'adminUid',
+          'adminName',
+          'adminEmail',
+          'createdAt'
+        ]) &&
+        isValidUsn(data.usn) &&
+        data.studentName is string &&
+        data.studentName.size() >= 1 &&
+        data.studentName.size() <= 120 &&
+        data.action in ['archived', 'restored', 'imported'] &&
+        data.reason is string &&
+        data.reason.size() >= 1 &&
+        data.reason.size() <= 300 &&
+        isValidId(data.adminUid) &&
+        data.adminName is string &&
+        data.adminName.size() >= 1 &&
+        data.adminName.size() <= 120 &&
+        data.adminEmail is string &&
+        data.adminEmail.size() >= 3 &&
+        data.adminEmail.size() <= 254 &&
+        data.createdAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(uid) &&
+        isValidUserProfile(incoming(), uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isOwner(uid) &&
+            (
+              incoming().role == 'faculty' ||
+              (incoming().role == 'admin' && isBootstrappedAdmin())
+            )
+          ) ||
+          isAdmin()
+        );
+
+      allow update: if isVerified() &&
+        isValidId(uid) &&
+        isValidUserProfile(incoming(), uid) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name',
+              'role',
+              'assignedSections',
+              'branch',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            isOwner(uid) &&
+            incoming().role == existing().role &&
+            incoming().assignedSections == existing().assignedSections &&
+            incoming().branch == existing().branch &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(uid) && isAdmin() && uid != request.auth.uid;
+    }
+
+    match /students/{studentId} {
+      allow get: if isValidUsn(studentId) && (
+        isAdmin() ||
+        (isFaculty() && existing().section in userAssignedSections())
+      );
+
+      allow list: if isAdmin() || (
+        isFaculty() &&
+        existing().section in userAssignedSections()
+      );
+
+      allow create: if isVerified() &&
+        isAdmin() &&
+        isValidUsn(studentId) &&
+        isValidStudent(incoming(), studentId) &&
+        incoming().status == 'active' &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isAdmin() &&
+        isValidUsn(studentId) &&
+        isValidStudent(incoming(), studentId) &&
+        incoming().usn == existing().usn &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name',
+              'email',
+              'phone',
+              'branch',
+              'scheme',
+              'admissionYear',
+              'currentSemester',
+              'section',
+              'status',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            incoming().status == 'archived' &&
+            incoming().archivedBy == request.auth.uid &&
+            incoming().archivedAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'archiveReason',
+              'archivedBy',
+              'archivedAt',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            incoming().status == 'active' &&
+            incoming().restoredBy == request.auth.uid &&
+            incoming().restoredAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'restoredBy',
+              'restoredAt',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerified() && isAdmin() && isValidUsn(studentId);
+
+      // Subcollection: Semester-wise academic records (Master Gate on parent student)
+      match /semesters/{semId} {
+        allow get, list: if isValidSemesterId(semId) && canAccessStudentSubcollection(studentId);
+
+        allow create: if isVerified() &&
+          isAdmin() &&
+          isValidUsn(studentId) &&
+          isValidSemesterId(semId) &&
+          parentStudentExists(studentId) &&
+          isValidSemesterRecord(incoming(), studentId, semId) &&
+          incoming().updatedBy == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isVerified() &&
+          isAdmin() &&
+          isValidUsn(studentId) &&
+          isValidSemesterId(semId) &&
+          parentStudentExists(studentId) &&
+          isValidSemesterRecord(incoming(), studentId, semId) &&
+          incoming().usn == existing().usn &&
+          incoming().semester == existing().semester &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedBy == request.auth.uid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'academicYear',
+            'sgpa',
+            'cgpaAtPoint',
+            'attendance',
+            'backlogs',
+            'creditsEarned',
+            'dataSource',
+            'subjects',
+            'updatedBy',
+            'updatedAt'
+          ]);
+
+        allow delete: if isVerified() && isAdmin() && isValidUsn(studentId) && isValidSemesterId(semId);
+      }
+
+      // Subcollection: Faculty Intervention History (Master Gate on parent student)
+      match /interventions/{interventionId} {
+        allow get, list: if isValidId(interventionId) && canAccessStudentSubcollection(studentId);
+
+        allow create: if isVerified() &&
+          isValidId(interventionId) &&
+          canAccessStudentSubcollection(studentId) &&
+          isValidFacultyIntervention(incoming(), studentId) &&
+          incoming().facultyUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isVerified() &&
+          isValidId(interventionId) &&
+          canAccessStudentSubcollection(studentId) &&
+          isValidFacultyIntervention(incoming(), studentId) &&
+          incoming().usn == existing().usn &&
+          incoming().facultyUid == existing().facultyUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (isAdmin() || existing().facultyUid == request.auth.uid) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'semester',
+            'counsellingDate',
+            'followUpDate',
+            'remarks',
+            'improvementPlan',
+            'status',
+            'performanceAfter',
+            'updatedAt'
+          ]);
+
+        allow delete: if isVerified() && isAdmin() && isValidUsn(studentId) && isValidId(interventionId);
+      }
+    }
+
+    match /studentAuditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isVerified() &&
+        isAdmin() &&
+        isValidId(logId) &&
+        isValidAuditLog(incoming()) &&
+        incoming().adminUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}

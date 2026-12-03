@@ -1,0 +1,6 @@
+{
+  "name": "SmartEdu AI – VTU Academic Performance Analytics System",
+  "description": "Role-based VTU 2022 academic performance analytics platform for administrators and CSE faculty to monitor student SGPA/CGPA, attendance, and academic risk.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

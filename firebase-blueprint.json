@@ -1,0 +1,474 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and role-based access control record for SmartEdu AI.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full display name of the administrator or faculty member.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Institutional email address of the user.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "faculty"],
+          "description": "System role determining dashboard access and administrative privileges."
+        },
+        "assignedSections": {
+          "type": "array",
+          "description": "Academic sections assigned to faculty (subset of A, B, C; max 3 entries)."
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["CSE"],
+          "description": "Academic department branch code.",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "role",
+        "assignedSections",
+        "branch",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Registered VTU 2022 CSE student record stored in Cloud Firestore with soft-deletion archival support.",
+      "type": "object",
+      "properties": {
+        "usn": {
+          "type": "string",
+          "description": "Unique University Seat Number (uppercase alphanumeric, e.g., 1VT24CS001).",
+          "minLength": 6,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the student.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Student email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "description": "Student contact phone number.",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\-\\s]+$"
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["CSE"],
+          "description": "Academic branch code."
+        },
+        "scheme": {
+          "type": "string",
+          "enum": ["VTU 2022"],
+          "description": "VTU academic scheme."
+        },
+        "admissionYear": {
+          "type": "integer",
+          "description": "Year of admission (e.g., 2024)."
+        },
+        "currentSemester": {
+          "type": "integer",
+          "description": "Current active semester (1-8)."
+        },
+        "section": {
+          "type": "string",
+          "enum": ["A", "B", "C"],
+          "description": "Assigned class section (A, B, or C)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"],
+          "description": "Lifecycle status of the student record for safe soft deletion and restoration."
+        },
+        "archiveReason": {
+          "type": "string",
+          "description": "Administrator reason provided when archiving the student record.",
+          "maxLength": 300
+        },
+        "archivedBy": {
+          "type": "string",
+          "description": "UID of the administrator who archived the student.",
+          "maxLength": 128
+        },
+        "archivedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student was archived."
+        },
+        "restoredBy": {
+          "type": "string",
+          "description": "UID of the administrator who last restored the student.",
+          "maxLength": 128
+        },
+        "restoredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student was last restored."
+        },
+        "historicalCgpa": {
+          "type": "number",
+          "description": "Preserved historical CGPA record."
+        },
+        "historicalSgpa": {
+          "type": "number",
+          "description": "Preserved latest historical SGPA record."
+        },
+        "historicalAttendance": {
+          "type": "number",
+          "description": "Preserved historical attendance percentage."
+        },
+        "historicalBacklogs": {
+          "type": "integer",
+          "description": "Preserved historical backlog count."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the administrator who created the record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student record was last updated."
+        }
+      },
+      "required": [
+        "usn",
+        "name",
+        "email",
+        "phone",
+        "branch",
+        "scheme",
+        "admissionYear",
+        "currentSemester",
+        "section",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentSemesterRecord": {
+      "title": "StudentSemesterRecord",
+      "description": "Semester-wise academic performance record with subject-level CIE, SEE, attendance, SGPA, CGPA at that point, and backlogs.",
+      "type": "object",
+      "properties": {
+        "usn": {
+          "type": "string",
+          "description": "Student USN matching the parent document.",
+          "minLength": 6,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "semester": {
+          "type": "integer",
+          "description": "Semester number (1-8)."
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "Academic year for this semester (e.g., 2024-25).",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "sgpa": {
+          "type": "number",
+          "description": "Semester Grade Point Average (0-10)."
+        },
+        "cgpaAtPoint": {
+          "type": "number",
+          "description": "Overall CGPA computed up through this semester (0-10)."
+        },
+        "attendance": {
+          "type": "number",
+          "description": "Overall semester attendance percentage (0-100)."
+        },
+        "backlogs": {
+          "type": "integer",
+          "description": "Number of failed/backlog subjects in this semester."
+        },
+        "creditsEarned": {
+          "type": "integer",
+          "description": "Credits earned in this semester."
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["official", "demo-seeded"],
+          "description": "Identifies whether the semester data was entered officially or seeded for demonstration."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "List of subject-wise CIE, SEE, total marks, attendance, and pass/fail outcomes (max 12 subjects)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the administrator who last updated this semester record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the semester record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the semester record was last updated."
+        }
+      },
+      "required": [
+        "usn",
+        "semester",
+        "academicYear",
+        "sgpa",
+        "cgpaAtPoint",
+        "attendance",
+        "backlogs",
+        "creditsEarned",
+        "dataSource",
+        "subjects",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FacultyIntervention": {
+      "title": "FacultyIntervention",
+      "description": "Faculty counselling and academic intervention log for an individual student.",
+      "type": "object",
+      "properties": {
+        "usn": {
+          "type": "string",
+          "description": "Student USN matching the parent document.",
+          "minLength": 6,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "semester": {
+          "type": "integer",
+          "description": "Target semester (1-8) for the intervention."
+        },
+        "counsellingDate": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD) when counselling occurred.",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "followUpDate": {
+          "type": "string",
+          "description": "Scheduled follow-up ISO date string (YYYY-MM-DD).",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Faculty observations and counselling remarks.",
+          "minLength": 3,
+          "maxLength": 600
+        },
+        "improvementPlan": {
+          "type": "string",
+          "description": "Actionable improvement plan assigned to the student.",
+          "minLength": 3,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Scheduled", "In Progress", "Completed", "Follow-Up Needed"],
+          "description": "Current intervention tracking status."
+        },
+        "performanceAfter": {
+          "type": "string",
+          "description": "Observed academic or attendance change after intervention.",
+          "maxLength": 400
+        },
+        "facultyUid": {
+          "type": "string",
+          "description": "UID of the faculty or administrator who logged the intervention.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "facultyName": {
+          "type": "string",
+          "description": "Display name of the faculty or administrator.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the intervention was recorded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the intervention was last updated."
+        }
+      },
+      "required": [
+        "usn",
+        "semester",
+        "counsellingDate",
+        "followUpDate",
+        "remarks",
+        "improvementPlan",
+        "status",
+        "performanceAfter",
+        "facultyUid",
+        "facultyName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentAuditLog": {
+      "title": "StudentAuditLog",
+      "description": "Immutable audit trail recording student archival, restoration, and bulk import events.",
+      "type": "object",
+      "properties": {
+        "usn": {
+          "type": "string",
+          "description": "USN of the affected student.",
+          "minLength": 6,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student name at the time of the action.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "action": {
+          "type": "string",
+          "enum": ["archived", "restored", "imported"],
+          "description": "Audit event action type."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason or context for the administrative action.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "adminUid": {
+          "type": "string",
+          "description": "UID of the administrator who performed the action.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminName": {
+          "type": "string",
+          "description": "Display name of the administrator.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the administrator.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the audit log entry was recorded."
+        }
+      },
+      "required": [
+        "usn",
+        "studentName",
+        "action",
+        "reason",
+        "adminUid",
+        "adminName",
+        "adminEmail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores user profile metadata, branch, assigned sections, and RBAC role keyed by Firebase Auth UID."
+    },
+    "/students/{usn}": {
+      "schema": {
+        "$ref": "#/entities/Student"
+      },
+      "description": "Stores official VTU 2022 CSE student registration records keyed by unique uppercase USN."
+    },
+    "/students/{usn}/semesters/{semesterId}": {
+      "schema": {
+        "$ref": "#/entities/StudentSemesterRecord"
+      },
+      "description": "Stores semester-wise subject marks, attendance, SGPA, CGPA at that point, and backlogs for a student."
+    },
+    "/students/{usn}/interventions/{interventionId}": {
+      "schema": {
+        "$ref": "#/entities/FacultyIntervention"
+      },
+      "description": "Stores faculty counselling records, remarks, improvement plans, and follow-up outcomes for a student."
+    },
+    "/studentAuditLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/StudentAuditLog"
+      },
+      "description": "Stores immutable audit trail entries for student archival, restoration, and import actions."
+    }
+  }
+}
