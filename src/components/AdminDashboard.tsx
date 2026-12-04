@@ -12,8 +12,10 @@ import {
   GraduationCap,
   LayoutDashboard,
   Loader2,
+  Moon,
   Settings,
   ShieldCheck,
+  Sun,
   Upload,
   UserCheck,
   Users,
@@ -25,6 +27,7 @@ import {
   VTU_2022_CSE_SUBJECTS,
 } from '../data/syntheticVtuData';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { subscribeToRegisteredStudents } from '../services/studentService';
 import { subscribeToUsers, updateUserRoleAndSections } from '../services/userService';
 import type {
@@ -76,7 +79,7 @@ function KpiCard({
   value,
   sublabel,
   highlight = false,
-  accentColor = 'text-[#F8FAFC]',
+  accentColor = 'text-[#0F172A] dark:text-[#F8FAFC]',
 }: {
   label: string;
   value: string | number;
@@ -85,11 +88,11 @@ function KpiCard({
   accentColor?: string;
 }) {
   return (
-    <div className="bg-[#111B2E] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between transition-colors">
-      <span className="text-xs font-medium text-[#94A3B8]">{label}</span>
+    <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between transition-colors">
+      <span className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">{label}</span>
       <div
         className={`mt-2.5 text-2xl font-bold font-mono tabular-nums tracking-tight ${
-          highlight ? 'text-[#EF4444]' : accentColor
+          highlight ? 'text-[#DC2626] dark:text-[#EF4444]' : accentColor
         }`}
       >
         {value}
@@ -101,6 +104,7 @@ function KpiCard({
 
 export function AdminDashboard() {
   const { profile, logout, updateDisplayName } = useAuth();
+  const { theme, setTheme } = useTheme();
 
   const [activeNav, setActiveNav] = useState<AdminNavSection>('dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -299,12 +303,12 @@ export function AdminDashboard() {
   };
 
   const renderSidebarContent = () => (
-    <div className="h-full flex flex-col bg-[#0A1020] text-[#94A3B8]">
-      <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800/80">
+    <div className="h-full flex flex-col bg-white dark:bg-[#0A1020] text-[#475569] dark:text-[#94A3B8] transition-colors">
+      <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80">
         <div className="flex items-center gap-3">
           <BrandMark className="w-8 h-8 shrink-0" variant="light" />
           <div className="leading-tight">
-            <span className="font-display font-bold text-sm text-[#F8FAFC] block">
+            <span className="font-display font-bold text-sm text-[#0F172A] dark:text-[#F8FAFC] block">
               SmartEdu
             </span>
             <span className="text-[11px] text-[#64748B]">Admin Console</span>
@@ -314,7 +318,7 @@ export function AdminDashboard() {
           type="button"
           onClick={() => setMobileMenuOpen(false)}
           aria-label="Close sidebar"
-          className="lg:hidden p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+          className="lg:hidden p-1.5 rounded-lg text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -336,13 +340,13 @@ export function AdminDashboard() {
               }}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors text-left whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#6366F1]/15 text-[#F8FAFC] border border-[#6366F1]/35'
-                  : 'text-[#94A3B8] hover:bg-[#111B2E] hover:text-[#F8FAFC] border border-transparent'
+                  ? 'bg-[#6366F1]/12 dark:bg-[#6366F1]/15 text-[#4F46E5] dark:text-[#F8FAFC] border border-[#6366F1]/30 dark:border-[#6366F1]/35'
+                  : 'text-[#475569] dark:text-[#94A3B8] hover:bg-slate-100 dark:hover:bg-[#111B2E] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] border border-transparent'
               }`}
             >
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  active ? 'text-[#818CF8]' : 'text-[#64748B]'
+                  active ? 'text-[#4F46E5] dark:text-[#818CF8]' : 'text-[#64748B]'
                 }`}
               />
               <span className="truncate">{item.label}</span>
@@ -351,17 +355,17 @@ export function AdminDashboard() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-800/80 text-[11px] text-[#64748B]">
-        <p className="font-semibold text-[#94A3B8]">VTU 2022 Scheme · CSE</p>
+      <div className="p-4 border-t border-slate-200 dark:border-slate-800/80 text-[11px] text-[#64748B]">
+        <p className="font-semibold text-[#475569] dark:text-[#94A3B8]">VTU 2022 Scheme · CSE</p>
         <p className="mt-0.5">Academic Intelligence Suite</p>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#080D1A] text-[#F8FAFC] flex">
+    <div className="min-h-screen bg-[#F4F6FA] dark:bg-[#080D1A] text-[#0F172A] dark:text-[#F8FAFC] flex transition-colors">
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-slate-800/80">
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-slate-200 dark:border-slate-800/80">
         <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
       </aside>
 
@@ -369,7 +373,7 @@ export function AdminDashboard() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#040711]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-900/50 dark:bg-[#040711]/75 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
@@ -419,10 +423,10 @@ export function AdminDashboard() {
                 <img
                   src="/assets/aistudio/vvs-logo_cf545739.jpg"
                   alt="Rao Bahadur Y. Mahabaleswarappa Engineering College (RYMEC) Logo"
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-contain bg-white p-1 ring-1 ring-slate-700/80 shadow-lg shrink-0"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-contain bg-white p-1 ring-1 ring-slate-200 dark:ring-slate-700/80 shadow-md dark:shadow-lg shrink-0"
                 />
                 <div>
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F8FAFC] tracking-tight">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
                     Rao Bahadur Y. Mahabaleswarappa Engineering College (RYMEC).
                   </h1>
                 </div>
@@ -475,13 +479,13 @@ export function AdminDashboard() {
                       label="Average CGPA"
                       value={analytics.avgCgpa.toFixed(2)}
                       sublabel={`Mean SGPA ${analytics.avgSgpa.toFixed(2)}`}
-                      accentColor="text-[#22D3EE]"
+                      accentColor="text-[#0891B2] dark:text-[#22D3EE]"
                     />
                     <KpiCard
                       label="Average Attendance"
                       value={`${analytics.avgAttendance}%`}
                       sublabel={`${analytics.lowAttendanceCount} below 75%`}
-                      accentColor="text-[#22C55E]"
+                      accentColor="text-[#15803D] dark:text-[#22C55E]"
                     />
                   </div>
 
@@ -522,16 +526,16 @@ export function AdminDashboard() {
               {/* VIEW: ACADEMIC RECORDS */}
               {activeNav === 'academic-records' && (
                 <div className="space-y-5">
-                  <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                      <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                         VTU 2022 Academic Records Explorer
                       </h2>
-                      <p className="text-xs text-[#94A3B8] mt-1">
+                      <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
                         Inspecting synthetic CIE/SEE performance and semester histories. Use global search or Student Management to open full individual semester-wise records and AI predictions.
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-[#818CF8] whitespace-nowrap">
+                    <span className="text-xs font-mono text-[#4F46E5] dark:text-[#818CF8] whitespace-nowrap">
                       Demo Cohort Explorer
                     </span>
                   </div>
@@ -552,32 +556,32 @@ export function AdminDashboard() {
                     {analytics.sectionComparison.map((sec) => (
                       <div
                         key={sec.section}
-                        className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5"
+                        className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5"
                       >
                         <div className="flex items-center justify-between">
-                          <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+                          <h3 className="font-display text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                             {sec.section}
                           </h3>
-                          <span className="text-xs font-mono text-[#94A3B8]">
+                          <span className="text-xs font-mono text-[#475569] dark:text-[#94A3B8]">
                             {sec.studentCount} students
                           </span>
                         </div>
-                        <div className="mt-4 grid grid-cols-3 gap-3 pt-3 border-t border-slate-800 text-xs">
+                        <div className="mt-4 grid grid-cols-3 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
                           <div>
                             <span className="text-[#64748B] block">Avg SGPA</span>
-                            <span className="font-mono font-bold text-[#22D3EE] text-sm tabular-nums">
+                            <span className="font-mono font-bold text-[#0891B2] dark:text-[#22D3EE] text-sm tabular-nums">
                               {sec.avgSgpa.toFixed(2)}
                             </span>
                           </div>
                           <div>
                             <span className="text-[#64748B] block">Attendance</span>
-                            <span className="font-mono font-bold text-[#F8FAFC] text-sm tabular-nums">
+                            <span className="font-mono font-bold text-[#0F172A] dark:text-[#F8FAFC] text-sm tabular-nums">
                               {sec.avgAttendance}%
                             </span>
                           </div>
                           <div>
                             <span className="text-[#64748B] block">Clear Pass</span>
-                            <span className="font-mono font-bold text-[#818CF8] text-sm tabular-nums">
+                            <span className="font-mono font-bold text-[#4F46E5] dark:text-[#818CF8] text-sm tabular-nums">
                               {sec.passRate}%
                             </span>
                           </div>
@@ -623,11 +627,11 @@ export function AdminDashboard() {
               {/* VIEW: FACULTY INTERVENTION */}
               {activeNav === 'faculty-intervention' && (
                 <div className="space-y-5">
-                  <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
-                    <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                  <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
+                    <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                       Mentor Intervention Queue
                     </h2>
-                    <p className="text-xs text-[#94A3B8] mt-1">
+                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
                       Students paired with their assigned CSE faculty mentors for attendance &amp; academic counseling.
                     </p>
                   </div>
@@ -642,14 +646,14 @@ export function AdminDashboard() {
 
               {/* VIEW: BULK UPLOAD */}
               {activeNav === 'bulk-upload' && (
-                <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-8 max-w-2xl">
-                  <div className="w-11 h-11 rounded-xl bg-[#162238] border border-slate-700 text-[#22D3EE] flex items-center justify-center mb-4">
+                <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-8 max-w-2xl">
+                  <div className="w-11 h-11 rounded-xl bg-[#F1F5F9] dark:bg-[#162238] border border-slate-200 dark:border-slate-700 text-[#0891B2] dark:text-[#22D3EE] flex items-center justify-center mb-4">
                     <Upload className="w-5 h-5" />
                   </div>
-                  <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+                  <h2 className="font-display text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                     Bulk Roster Import &amp; Spreadsheet Sanitization
                   </h2>
-                  <p className="text-sm text-[#94A3B8] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-2 leading-relaxed">
                     Excel (.xlsx/.xls) and CSV roster import and batch removal tools are live inside Student Management. Open Student Management to upload rosters, download VTU 2022 templates, or sanitize existing files.
                   </p>
                   <button
@@ -665,13 +669,13 @@ export function AdminDashboard() {
 
               {/* VIEW: REPORTS */}
               {activeNav === 'reports' && (
-                <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-6 space-y-5">
+                <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+                      <h2 className="font-display text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                         Academic Performance Reports
                       </h2>
-                      <p className="text-xs text-[#94A3B8] mt-1">
+                      <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
                         Export the currently filtered cohort ({analytics.totalStudents} students · Avg CGPA{' '}
                         {analytics.avgCgpa.toFixed(2)} · Avg Attendance {analytics.avgAttendance}%) as CSV.
                       </p>
@@ -699,39 +703,39 @@ export function AdminDashboard() {
               {activeNav === 'faculty-management' && (
                 <div className="space-y-6">
                   {/* Real Firestore RBAC Panel */}
-                  <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                  <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5">
-                        <ShieldCheck className="w-5 h-5 text-[#818CF8] shrink-0" />
+                        <ShieldCheck className="w-5 h-5 text-[#4F46E5] dark:text-[#818CF8] shrink-0" />
                         <div>
-                          <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                          <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                             Firestore Role &amp; Section Access Control
                           </h2>
-                          <p className="text-xs text-[#94A3B8]">
+                          <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
                             Only verified administrators can assign or change user roles and faculty sections in Cloud Firestore.
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] font-mono text-[#22C55E]">
+                      <span className="text-[11px] font-mono text-[#15803D] dark:text-[#22C55E]">
                         Live Firestore · users/
                       </span>
                     </div>
 
                     {usersError && (
-                      <div className="m-4 p-3 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-red-200">
+                      <div className="m-4 p-3 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-red-700 dark:text-red-200">
                         {usersError}
                       </div>
                     )}
 
                     {saveFeedback && (
-                      <div className="mx-5 mt-4 p-3 rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/30 text-xs text-emerald-200 flex items-center gap-2">
-                        <Check className="w-4 h-4 text-[#22C55E] shrink-0" />
+                      <div className="mx-5 mt-4 p-3 rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/30 text-xs text-emerald-700 dark:text-emerald-200 flex items-center gap-2">
+                        <Check className="w-4 h-4 text-[#15803D] dark:text-[#22C55E] shrink-0" />
                         <span>{saveFeedback}</span>
                       </div>
                     )}
 
                     {usersLoading ? (
-                      <div className="p-8 flex items-center justify-center gap-2 text-xs text-[#94A3B8]">
+                      <div className="p-8 flex items-center justify-center gap-2 text-xs text-[#475569] dark:text-[#94A3B8]">
                         <Loader2 className="w-4 h-4 animate-spin text-[#6366F1]" />
                         Loading registered Firestore accounts...
                       </div>
@@ -739,7 +743,7 @@ export function AdminDashboard() {
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                            <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                               <th className="py-3 px-4 font-semibold">Name</th>
                               <th className="py-3 px-4 font-semibold">Email</th>
                               <th className="py-3 px-4 font-semibold">Branch</th>
@@ -747,13 +751,13 @@ export function AdminDashboard() {
                               <th className="py-3 px-4 font-semibold">Assigned Sections</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-800/60">
+                          <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                             {registeredUsers.map((usr) => {
                               const isSelf = usr.uid === profile.uid;
                               const isSaving = savingUid === usr.uid;
                               return (
-                                <tr key={usr.uid} className="hover:bg-[#162238]/70">
-                                  <td className="py-3 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                                <tr key={usr.uid} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70">
+                                  <td className="py-3 px-4 font-medium text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
                                     {usr.name}
                                     {isSelf && (
                                       <span className="ml-2 text-[11px] font-mono text-[#64748B]">
@@ -761,10 +765,10 @@ export function AdminDashboard() {
                                       </span>
                                     )}
                                   </td>
-                                  <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">
+                                  <td className="py-3 px-4 font-mono text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                                     {usr.email}
                                   </td>
-                                  <td className="py-3 px-4 text-[#94A3B8]">{usr.branch}</td>
+                                  <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8]">{usr.branch}</td>
                                   <td className="py-3 px-4">
                                     <select
                                       value={usr.role}
@@ -773,7 +777,7 @@ export function AdminDashboard() {
                                       onChange={(e) =>
                                         void handleRoleChange(usr, e.target.value as UserRole)
                                       }
-                                      className="h-8 px-2.5 text-xs font-medium rounded-lg border border-slate-700 bg-[#0D1424] text-[#F8FAFC] disabled:opacity-50"
+                                      className="h-8 px-2.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC] disabled:opacity-50"
                                     >
                                       <option value="admin">admin</option>
                                       <option value="faculty">faculty</option>
@@ -792,7 +796,7 @@ export function AdminDashboard() {
                                             className={`px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                                               active
                                                 ? 'bg-[#6366F1] text-white border-[#6366F1]'
-                                                : 'bg-[#0D1424] text-[#94A3B8] border-slate-700 hover:bg-[#162238] hover:text-[#F8FAFC]'
+                                                : 'bg-[#F8FAFC] dark:bg-[#0D1424] text-[#475569] dark:text-[#94A3B8] border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#162238] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
                                             }`}
                                           >
                                             {sec}
@@ -811,13 +815,13 @@ export function AdminDashboard() {
                   </div>
 
                   {/* Synthetic Faculty Directory */}
-                  <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                  <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                       <div>
-                        <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
+                        <h3 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                           CSE Faculty Roster
                         </h3>
-                        <p className="text-xs text-[#94A3B8] mt-0.5">
+                        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
                           Synthetic faculty mentoring assignments across Sections A, B, and C.
                         </p>
                       </div>
@@ -826,7 +830,7 @@ export function AdminDashboard() {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                          <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                             <th className="py-3 px-4 font-semibold">ID</th>
                             <th className="py-3 px-4 font-semibold">Faculty Name</th>
                             <th className="py-3 px-4 font-semibold">Designation</th>
@@ -834,16 +838,16 @@ export function AdminDashboard() {
                             <th className="py-3 px-4 font-semibold">Subjects</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/60">
+                        <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                           {SYNTHETIC_FACULTY_DIRECTORY.map((fac) => (
-                            <tr key={fac.id} className="hover:bg-[#162238]/70">
-                              <td className="py-3 px-4 font-mono text-[#818CF8]">{fac.id}</td>
-                              <td className="py-3 px-4 font-semibold text-[#F8FAFC]">{fac.name}</td>
-                              <td className="py-3 px-4 text-[#94A3B8]">{fac.designation}</td>
-                              <td className="py-3 px-4 font-mono text-[#22D3EE]">
+                            <tr key={fac.id} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70">
+                              <td className="py-3 px-4 font-mono text-[#4F46E5] dark:text-[#818CF8]">{fac.id}</td>
+                              <td className="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{fac.name}</td>
+                              <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8]">{fac.designation}</td>
+                              <td className="py-3 px-4 font-mono text-[#0891B2] dark:text-[#22D3EE]">
                                 {fac.assignedSections.join(', ')}
                               </td>
-                              <td className="py-3 px-4 font-mono text-[#94A3B8]">
+                              <td className="py-3 px-4 font-mono text-[#475569] dark:text-[#94A3B8]">
                                 {fac.subjectsTaught.join(', ')}
                               </td>
                             </tr>
@@ -870,31 +874,31 @@ export function AdminDashboard() {
                 const totalCredits = filteredSubjects.reduce((acc, s) => acc + s.credits, 0);
 
                 return (
-                  <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-800 space-y-3">
+                  <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                          <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                             VTU 2022 CSE Subject Catalog
                           </h2>
-                          <p className="text-xs text-[#94A3B8] mt-0.5">
+                          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
                             Complete curriculum subjects across Semesters 1–8 under VTU 2022 Scheme.
                           </p>
                         </div>
-                        <span className="text-[11px] font-mono text-[#22D3EE] tabular-nums">
+                        <span className="text-[11px] font-mono text-[#0891B2] dark:text-[#22D3EE] tabular-nums">
                           {filteredSubjects.length} subjects · {totalCredits} credits
                         </span>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="inline-flex flex-wrap gap-1 rounded-xl bg-[#0D1424] border border-slate-800 p-1">
+                        <div className="inline-flex flex-wrap gap-1 rounded-xl bg-[#F1F5F9] dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-1">
                           <button
                             type="button"
                             onClick={() => setSubjectSemesterFilter('all')}
                             className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                               subjectSemesterFilter === 'all'
                                 ? 'bg-[#6366F1] text-white'
-                                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                                : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
                             }`}
                           >
                             All (1–8)
@@ -907,7 +911,7 @@ export function AdminDashboard() {
                               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer ${
                                 subjectSemesterFilter === sem
                                   ? 'bg-[#6366F1] text-white'
-                                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                                  : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
                               }`}
                             >
                               Sem {sem}
@@ -921,7 +925,7 @@ export function AdminDashboard() {
                           onChange={(e) => setSubjectSearch(e.target.value)}
                           placeholder="Search code or subject name..."
                           aria-label="Search VTU 2022 subjects"
-                          className="h-9 w-full sm:w-64 px-3 text-xs bg-[#0D1424] border border-slate-700/80 rounded-xl text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
+                          className="h-9 w-full sm:w-64 px-3 text-xs bg-[#F8FAFC] dark:bg-[#0D1424] border border-slate-300 dark:border-slate-700/80 rounded-xl text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
                         />
                       </div>
                     </div>
@@ -929,7 +933,7 @@ export function AdminDashboard() {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                          <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                             <th className="py-3 px-4 font-semibold">Subject Code</th>
                             <th className="py-3 px-4 font-semibold">Subject Name</th>
                             <th className="py-3 px-4 font-semibold text-right">Semester</th>
@@ -937,7 +941,7 @@ export function AdminDashboard() {
                             <th className="py-3 px-4 font-semibold">Scheme</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/60">
+                        <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                           {filteredSubjects.length === 0 ? (
                             <tr>
                               <td colSpan={5} className="py-8 text-center text-[#64748B]">
@@ -946,15 +950,15 @@ export function AdminDashboard() {
                             </tr>
                           ) : (
                             filteredSubjects.map((sub) => (
-                              <tr key={sub.code} className="hover:bg-[#162238]/70">
-                                <td className="py-3 px-4 font-mono font-semibold text-[#818CF8]">
+                              <tr key={sub.code} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70">
+                                <td className="py-3 px-4 font-mono font-semibold text-[#4F46E5] dark:text-[#818CF8]">
                                   {sub.code}
                                 </td>
-                                <td className="py-3 px-4 text-[#F8FAFC]">{sub.name}</td>
-                                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8]">
+                                <td className="py-3 px-4 text-[#0F172A] dark:text-[#F8FAFC]">{sub.name}</td>
+                                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#475569] dark:text-[#94A3B8]">
                                   Sem {sub.semester}
                                 </td>
-                                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8]">
+                                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#475569] dark:text-[#94A3B8]">
                                   {sub.credits}
                                 </td>
                                 <td className="py-3 px-4 text-[#64748B]">{sub.scheme}</td>
@@ -973,13 +977,13 @@ export function AdminDashboard() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <form
                     onSubmit={handleSaveSettings}
-                    className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-6 space-y-4"
+                    className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 space-y-4"
                   >
-                    <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                    <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                       Administrator Account Profile
                     </h2>
                     <div>
-                      <label htmlFor="admin-name" className="block text-xs font-semibold text-[#94A3B8] mb-1.5">
+                      <label htmlFor="admin-name" className="block text-xs font-semibold text-[#475569] dark:text-[#94A3B8] mb-1.5">
                         Display Name
                       </label>
                       <input
@@ -988,21 +992,21 @@ export function AdminDashboard() {
                         required
                         value={displayNameInput}
                         onChange={(e) => setDisplayNameInput(e.target.value)}
-                        className="w-full h-10 px-3 text-sm bg-[#0D1424] border border-slate-700 rounded-xl text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
+                        className="w-full h-10 px-3 text-sm bg-[#F8FAFC] dark:bg-[#0D1424] border border-slate-300 dark:border-slate-700 rounded-xl text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4 text-xs">
                       <div>
                         <span className="text-[#64748B] block mb-1">Email</span>
-                        <span className="font-mono text-[#F8FAFC]">{profile.email}</span>
+                        <span className="font-mono text-[#0F172A] dark:text-[#F8FAFC]">{profile.email}</span>
                       </div>
                       <div>
                         <span className="text-[#64748B] block mb-1">Verified Role</span>
-                        <span className="font-mono font-semibold text-[#818CF8]">{profile.role}</span>
+                        <span className="font-mono font-semibold text-[#4F46E5] dark:text-[#818CF8]">{profile.role}</span>
                       </div>
                     </div>
                     {settingsMessage && (
-                      <p className="text-xs text-emerald-200 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-xl px-3 py-2">
+                      <p className="text-xs text-emerald-700 dark:text-emerald-200 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-xl px-3 py-2">
                         {settingsMessage}
                       </p>
                     )}
@@ -1015,31 +1019,70 @@ export function AdminDashboard() {
                     </button>
                   </form>
 
-                  <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-6 space-y-3">
-                    <div className="flex items-center gap-2.5">
-                      <Building2 className="w-5 h-5 text-[#22D3EE]" />
-                      <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
-                        Academic Configuration
-                      </h2>
+                  <div className="space-y-6">
+                    <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 space-y-4">
+                      <div>
+                        <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Appearance Theme
+                        </h2>
+                        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
+                          Switch between Light Mode and Dark Mode across the entire SmartEdu platform.
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setTheme('light')}
+                          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                            theme === 'light'
+                              ? 'bg-[#6366F1] text-white border-[#6366F1]'
+                              : 'bg-[#F8FAFC] dark:bg-[#0D1424] text-[#475569] dark:text-[#94A3B8] border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#162238]'
+                          }`}
+                        >
+                          <Sun className="w-4 h-4" />
+                          Light Theme
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTheme('dark')}
+                          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                            theme === 'dark'
+                              ? 'bg-[#6366F1] text-white border-[#6366F1]'
+                              : 'bg-[#F8FAFC] dark:bg-[#0D1424] text-[#475569] dark:text-[#94A3B8] border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#162238]'
+                          }`}
+                        >
+                          <Moon className="w-4 h-4" />
+                          Dark Theme
+                        </button>
+                      </div>
                     </div>
-                    <dl className="divide-y divide-slate-800/80 text-xs">
-                      <div className="py-2.5 flex justify-between">
-                        <dt className="text-[#94A3B8]">Department</dt>
-                        <dd className="font-medium text-[#F8FAFC]">Computer Science &amp; Engineering (CSE)</dd>
+
+                    <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <Building2 className="w-5 h-5 text-[#0891B2] dark:text-[#22D3EE]" />
+                        <h2 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Academic Configuration
+                        </h2>
                       </div>
-                      <div className="py-2.5 flex justify-between">
-                        <dt className="text-[#94A3B8]">University Scheme</dt>
-                        <dd className="font-medium text-[#F8FAFC]">VTU 2022</dd>
-                      </div>
-                      <div className="py-2.5 flex justify-between">
-                        <dt className="text-[#94A3B8]">Active Sections</dt>
-                        <dd className="font-mono text-[#F8FAFC]">A, B, C</dd>
-                      </div>
-                      <div className="py-2.5 flex justify-between">
-                        <dt className="text-[#94A3B8]">Analytics Engine</dt>
-                        <dd className="font-mono text-[#22D3EE]">Firestore + Synthetic Demo Cohort</dd>
-                      </div>
-                    </dl>
+                      <dl className="divide-y divide-slate-200 dark:divide-slate-800/80 text-xs">
+                        <div className="py-2.5 flex justify-between">
+                          <dt className="text-[#475569] dark:text-[#94A3B8]">Department</dt>
+                          <dd className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">Computer Science &amp; Engineering (CSE)</dd>
+                        </div>
+                        <div className="py-2.5 flex justify-between">
+                          <dt className="text-[#475569] dark:text-[#94A3B8]">University Scheme</dt>
+                          <dd className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">VTU 2022</dd>
+                        </div>
+                        <div className="py-2.5 flex justify-between">
+                          <dt className="text-[#475569] dark:text-[#94A3B8]">Active Sections</dt>
+                          <dd className="font-mono text-[#0F172A] dark:text-[#F8FAFC]">A, B, C</dd>
+                        </div>
+                        <div className="py-2.5 flex justify-between">
+                          <dt className="text-[#475569] dark:text-[#94A3B8]">Analytics Engine</dt>
+                          <dd className="font-mono text-[#0891B2] dark:text-[#22D3EE]">Firestore + Synthetic Demo Cohort</dd>
+                        </div>
+                      </dl>
+                    </div>
                   </div>
                 </div>
               )}

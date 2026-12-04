@@ -11,6 +11,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { FacultyDashboard } from './components/FacultyDashboard';
 import { LoginPage } from './components/LoginPage';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 function AppRouter() {
   const { profile, loading } = useAuth();
@@ -49,9 +50,9 @@ function AppRouter() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080D1A] flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F4F6FA] dark:bg-[#080D1A] flex flex-col items-center justify-center p-6">
         <BrandMark className="w-12 h-12 mb-4" variant="light" />
-        <div className="flex items-center gap-2.5 text-sm font-medium text-[#94A3B8]">
+        <div className="flex items-center gap-2.5 text-sm font-medium text-[#475569] dark:text-[#94A3B8]">
           <Loader2 className="w-4 h-4 animate-spin text-[#6366F1]" />
           <span>Verifying session and academic role...</span>
         </div>
@@ -72,10 +73,10 @@ function AppRouter() {
       {unauthorizedNotice && (
         <div
           role="alert"
-          className="bg-[#F59E0B]/10 border-b border-[#F59E0B]/30 px-6 py-2.5 text-xs text-amber-200 flex items-center justify-between gap-4"
+          className="bg-[#F59E0B]/10 border-b border-[#F59E0B]/30 px-6 py-2.5 text-xs text-amber-800 dark:text-amber-200 flex items-center justify-between gap-4"
         >
           <div className="flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-[#F59E0B] shrink-0" />
+            <ShieldAlert className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
             <span>
               Access restricted: Administrator routes are unavailable for Faculty accounts. You have been redirected to your Faculty workspace.
             </span>
@@ -83,7 +84,7 @@ function AppRouter() {
           <button
             type="button"
             onClick={() => setUnauthorizedNotice(false)}
-            className="font-semibold text-[#F59E0B] underline hover:no-underline shrink-0 cursor-pointer"
+            className="font-semibold text-[#B45309] dark:text-[#F59E0B] underline hover:no-underline shrink-0 cursor-pointer"
           >
             Dismiss
           </button>
@@ -97,9 +98,11 @@ function AppRouter() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <AppRouter />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <AppRouter />
+        </AuthProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

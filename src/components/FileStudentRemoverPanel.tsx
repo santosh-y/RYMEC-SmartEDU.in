@@ -128,17 +128,17 @@ export function FileStudentRemoverPanel() {
   return (
     <div className="space-y-5">
       {/* Upload Card */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-6">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs dark:shadow-none">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#6366F1]/15 border border-[#6366F1]/30 text-[#818CF8] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#6366F1]/15 border border-[#6366F1]/30 text-[#4F46E5] dark:text-[#818CF8] flex items-center justify-center shrink-0">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+              <h3 className="font-display text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                 Remove Students from Uploaded Excel / CSV File
               </h3>
-              <p className="text-xs text-[#94A3B8] mt-1 max-w-2xl">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1 max-w-2xl">
                 Upload an existing .xlsx, .xls, or .csv student roster, search and remove single or multiple student rows, and download a brand-new updated file. Your original file is never modified.
               </p>
             </div>
@@ -166,9 +166,9 @@ export function FileStudentRemoverPanel() {
         {parseError && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-200 flex items-start gap-2"
+            className="mt-4 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-200 flex items-start gap-2"
           >
-            <AlertCircle className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-[#DC2626] dark:text-[#EF4444] shrink-0 mt-0.5" />
             <span>{parseError}</span>
           </div>
         )}
@@ -176,9 +176,9 @@ export function FileStudentRemoverPanel() {
         {statusMessage && (
           <div
             role="status"
-            className="mt-4 rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/10 px-3.5 py-2.5 text-xs text-emerald-200 flex items-start gap-2"
+            className="mt-4 rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/10 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-200 flex items-start gap-2"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#22C55E] shrink-0 mt-0.5" />
             <span>{statusMessage}</span>
           </div>
         )}
@@ -192,10 +192,10 @@ export function FileStudentRemoverPanel() {
           className="bg-[#F59E0B]/10 border border-[#F59E0B]/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
-            <h4 id="confirm-file-remove-heading" className="text-xs font-bold text-[#F59E0B]">
+            <h4 id="confirm-file-remove-heading" className="text-xs font-bold text-[#B45309] dark:text-[#F59E0B]">
               Confirm Row Removal from Uploaded File Copy
             </h4>
-            <p className="text-xs text-amber-100 mt-0.5">
+            <p className="text-xs text-amber-800 dark:text-amber-100 mt-0.5">
               Remove {pendingRemovalIds.length} selected student row
               {pendingRemovalIds.length === 1 ? '' : 's'} from the working dataset? The original uploaded file remains unchanged.
             </p>
@@ -204,7 +204,7 @@ export function FileStudentRemoverPanel() {
             <button
               type="button"
               onClick={() => setPendingRemovalIds(null)}
-              className="px-3.5 py-1.5 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#F8FAFC] hover:bg-[#1E2D4A] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] cursor-pointer"
             >
               Cancel
             </button>
@@ -223,9 +223,9 @@ export function FileStudentRemoverPanel() {
         <>
           {/* Before vs After Metrics Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-4">
-              <span className="text-xs text-[#94A3B8]">Records Before Removal</span>
-              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#F8FAFC]">
+            <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs dark:shadow-none">
+              <span className="text-xs text-[#475569] dark:text-[#94A3B8]">Records Before Removal</span>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                 {originalCount}
               </div>
               <span className="text-[11px] font-mono text-[#64748B] truncate block mt-1">
@@ -233,9 +233,9 @@ export function FileStudentRemoverPanel() {
               </span>
             </div>
 
-            <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-4">
-              <span className="text-xs text-[#94A3B8]">Removed Rows</span>
-              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#EF4444]">
+            <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs dark:shadow-none">
+              <span className="text-xs text-[#475569] dark:text-[#94A3B8]">Removed Rows</span>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#DC2626] dark:text-[#EF4444]">
                 {removedCount}
               </div>
               <span className="text-[11px] text-[#64748B] block mt-1">
@@ -243,9 +243,9 @@ export function FileStudentRemoverPanel() {
               </span>
             </div>
 
-            <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-4">
-              <span className="text-xs text-[#94A3B8]">Records After Removal</span>
-              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#22C55E]">
+            <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs dark:shadow-none">
+              <span className="text-xs text-[#475569] dark:text-[#94A3B8]">Records After Removal</span>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#15803D] dark:text-[#22C55E]">
                 {remainingCount}
               </div>
               <span className="text-[11px] text-[#64748B] block mt-1">
@@ -255,7 +255,7 @@ export function FileStudentRemoverPanel() {
           </div>
 
           {/* Search, Multi-Select Bulk Remove & Download Updated File Toolbar */}
-          <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs dark:shadow-none">
             <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
               <div className="relative flex-1 max-w-sm">
                 <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -265,7 +265,7 @@ export function FileStudentRemoverPanel() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search uploaded rows by USN or Name..."
                   aria-label="Search uploaded student file"
-                  className="w-full h-9 pl-8 pr-3 text-xs border border-slate-700/80 rounded-xl bg-[#0D1424] text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
+                  className="w-full h-9 pl-8 pr-3 text-xs border border-slate-300 dark:border-slate-700/80 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
                 />
               </div>
 
@@ -284,9 +284,9 @@ export function FileStudentRemoverPanel() {
                 <button
                   type="button"
                   onClick={handleRestoreOriginalRows}
-                  className="h-9 px-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#F8FAFC] hover:bg-[#1E2D4A] transition-colors whitespace-nowrap cursor-pointer"
+                  className="h-9 px-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#22D3EE]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#22D3EE]" />
                   Reset Rows
                 </button>
               )}
@@ -297,7 +297,7 @@ export function FileStudentRemoverPanel() {
                 value={downloadFormat}
                 onChange={(e) => setDownloadFormat(e.target.value as SupportedFileExtension)}
                 aria-label="Updated file format"
-                className="h-9 px-2.5 text-xs font-mono border border-slate-700 rounded-xl bg-[#0D1424] text-[#F8FAFC]"
+                className="h-9 px-2.5 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC]"
               >
                 <option value="xlsx">.xlsx</option>
                 <option value="xls">.xls</option>
@@ -317,23 +317,23 @@ export function FileStudentRemoverPanel() {
           </div>
 
           {/* File Records Table */}
-          <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl overflow-hidden">
+          <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl overflow-hidden shadow-xs dark:shadow-none">
             {filteredRows.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#94A3B8]">
+              <div className="p-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No student rows match your search or all rows have been removed.
               </div>
             ) : (
               <div className="overflow-x-auto max-h-[460px]">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead className="sticky top-0 z-10">
-                    <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                    <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 w-10">
                         <input
                           type="checkbox"
                           checked={allFilteredSelected}
                           onChange={toggleSelectAllFiltered}
                           aria-label="Select all visible rows"
-                          className="h-4 w-4 rounded border-slate-700 bg-[#0D1424] text-[#6366F1]"
+                          className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1424] text-[#6366F1]"
                         />
                       </th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">USN</th>
@@ -345,13 +345,13 @@ export function FileStudentRemoverPanel() {
                       <th className="py-3 px-4 font-semibold text-right whitespace-nowrap">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                     {filteredRows.map((row) => {
                       const checked = selectedIds.has(row.rowId);
                       return (
                         <tr
                           key={row.rowId}
-                          className={checked ? 'bg-[#6366F1]/10' : 'hover:bg-[#162238]/70'}
+                          className={checked ? 'bg-[#6366F1]/10' : 'hover:bg-slate-50 dark:hover:bg-[#162238]/70'}
                         >
                           <td className="py-2.5 px-4">
                             <input
@@ -359,32 +359,32 @@ export function FileStudentRemoverPanel() {
                               checked={checked}
                               onChange={() => toggleRowSelection(row.rowId)}
                               aria-label={`Select ${row.usn || row.name}`}
-                              className="h-4 w-4 rounded border-slate-700 bg-[#0D1424] text-[#6366F1]"
+                              className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1424] text-[#6366F1]"
                             />
                           </td>
-                          <td className="py-2.5 px-4 font-mono font-semibold text-[#818CF8] whitespace-nowrap">
+                          <td className="py-2.5 px-4 font-mono font-semibold text-[#4F46E5] dark:text-[#818CF8] whitespace-nowrap">
                             {row.usn || '—'}
                           </td>
-                          <td className="py-2.5 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                          <td className="py-2.5 px-4 font-medium text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
                             {row.name || '—'}
                           </td>
-                          <td className="py-2.5 px-4 font-mono text-[#94A3B8] whitespace-nowrap">
+                          <td className="py-2.5 px-4 font-mono text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                             {row.email || '—'}
                           </td>
-                          <td className="py-2.5 px-4 font-mono tabular-nums text-[#94A3B8] whitespace-nowrap">
+                          <td className="py-2.5 px-4 font-mono tabular-nums text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                             {row.phone || '—'}
                           </td>
-                          <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#94A3B8]">
+                          <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#475569] dark:text-[#94A3B8]">
                             {row.currentSemester}
                           </td>
-                          <td className="py-2.5 px-4 text-[#94A3B8] whitespace-nowrap">
+                          <td className="py-2.5 px-4 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                             Section {row.section}
                           </td>
                           <td className="py-2.5 px-4 text-right whitespace-nowrap">
                             <button
                               type="button"
                               onClick={() => setPendingRemovalIds([row.rowId])}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 text-[#EF4444] hover:bg-[#EF4444]/20 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 text-[#DC2626] dark:text-[#EF4444] hover:bg-[#EF4444]/20 transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               Remove

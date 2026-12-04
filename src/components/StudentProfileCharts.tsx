@@ -13,21 +13,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useTheme } from '../context/ThemeContext';
 import type { SemesterRiskPrediction, StudentSemesterRecord } from '../types/academic';
-
-const TOOLTIP_STYLE = {
-  backgroundColor: '#162238',
-  border: '1px solid #334155',
-  borderRadius: '10px',
-  color: '#F8FAFC',
-  fontSize: '12px',
-  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5)',
-};
 
 function EmptyChartState({ message }: { message: string }) {
   return (
-    <div className="h-60 flex items-center justify-center border border-dashed border-slate-800 rounded-xl bg-[#0D1424]/60 px-4 text-center">
-      <p className="text-xs text-[#94A3B8]">{message}</p>
+    <div className="h-60 flex items-center justify-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424]/60 px-4 text-center">
+      <p className="text-xs text-[#475569] dark:text-[#94A3B8]">{message}</p>
     </div>
   );
 }
@@ -41,6 +33,27 @@ export function StudentProfileCharts({
   predictions: SemesterRiskPrediction[];
   selectedSemester: number;
 }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
+  const grid = isDark ? '#1E293B' : '#E2E8F0';
+  const tick = isDark ? '#94A3B8' : '#475569';
+  const tickMuted = '#64748B';
+  const cyan = isDark ? '#22D3EE' : '#0891B2';
+  const emptyFill = isDark ? '#334155' : '#CBD5E1';
+  const dotStroke = isDark ? '#080D1A' : '#FFFFFF';
+  const tooltipStyle = {
+    backgroundColor: isDark ? '#162238' : '#FFFFFF',
+    border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
+    borderRadius: '10px',
+    color: isDark ? '#F8FAFC' : '#0F172A',
+    fontSize: '12px',
+    boxShadow: isDark
+      ? '0 10px 25px -5px rgba(0, 0, 0, 0.5)'
+      : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
+  };
+  const itemStyle = { color: isDark ? '#F8FAFC' : '#0F172A' };
+
   const semesterMap = useMemo(() => {
     const map = new Map<number, StudentSemesterRecord>();
     for (const s of semesters) {
@@ -84,12 +97,12 @@ export function StudentProfileCharts({
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
       {/* 1. Semester-wise SGPA Progression (Sem 1–8) */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
         <div className="mb-4">
-          <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             1. Semester-Wise SGPA Progression (Sem 1–8)
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
             SGPA trajectory across completed semesters; unrecorded semesters remain blank.
           </p>
         </div>
@@ -99,12 +112,12 @@ export function StudentProfileCharts({
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={timelineData} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={{ stroke: '#1E293B' }} tickLine={false} />
-                <YAxis domain={[0, 10]} tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: tick, fontSize: 11 }} axisLine={{ stroke: grid }} tickLine={false} />
+                <YAxis domain={[0, 10]} tick={{ fill: tickMuted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={{ color: '#F8FAFC' }}
+                  contentStyle={tooltipStyle}
+                  itemStyle={itemStyle}
                   formatter={(value: unknown) =>
                     value === null || value === undefined ? 'Not Available' : `${Number(value).toFixed(2)}`
                   }
@@ -115,8 +128,8 @@ export function StudentProfileCharts({
                   name="SGPA"
                   stroke="#6366F1"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#6366F1', stroke: '#080D1A', strokeWidth: 1.5 }}
-                  activeDot={{ r: 6, fill: '#22D3EE' }}
+                  dot={{ r: 4, fill: '#6366F1', stroke: dotStroke, strokeWidth: 1.5 }}
+                  activeDot={{ r: 6, fill: cyan }}
                   connectNulls={false}
                 />
               </LineChart>
@@ -126,12 +139,12 @@ export function StudentProfileCharts({
       </div>
 
       {/* 2. CGPA Progression (Sem 1–8) */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
         <div className="mb-4">
-          <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             2. Cumulative CGPA Progression (Sem 1–8)
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
             Running CGPA calculated strictly at each recorded semester milestone.
           </p>
         </div>
@@ -141,12 +154,12 @@ export function StudentProfileCharts({
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={timelineData} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={{ stroke: '#1E293B' }} tickLine={false} />
-                <YAxis domain={[0, 10]} tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: tick, fontSize: 11 }} axisLine={{ stroke: grid }} tickLine={false} />
+                <YAxis domain={[0, 10]} tick={{ fill: tickMuted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={{ color: '#F8FAFC' }}
+                  contentStyle={tooltipStyle}
+                  itemStyle={itemStyle}
                   formatter={(value: unknown) =>
                     value === null || value === undefined ? 'Not Available' : `${Number(value).toFixed(2)}`
                   }
@@ -155,9 +168,9 @@ export function StudentProfileCharts({
                   type="monotone"
                   dataKey="cgpa"
                   name="CGPA"
-                  stroke="#22D3EE"
+                  stroke={cyan}
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#22D3EE', stroke: '#080D1A', strokeWidth: 1.5 }}
+                  dot={{ r: 4, fill: cyan, stroke: dotStroke, strokeWidth: 1.5 }}
                   activeDot={{ r: 6, fill: '#6366F1' }}
                   connectNulls={false}
                 />
@@ -168,13 +181,13 @@ export function StudentProfileCharts({
       </div>
 
       {/* 3. Semester-Wise AI Risk Analysis */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
         <div className="mb-4 flex items-start justify-between gap-2">
           <div>
-            <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+            <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
               3. Semester-Wise AI Risk Analysis (0–100)
             </h3>
-            <p className="text-xs text-[#94A3B8] mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
               Point-in-time risk score per semester (Green &lt;32 Low · Amber 32–59 Medium · Red 60+ High).
             </p>
           </div>
@@ -185,13 +198,13 @@ export function StudentProfileCharts({
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={timelineData} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={{ stroke: '#1E293B' }} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: tick, fontSize: 11 }} axisLine={{ stroke: grid }} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fill: tickMuted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   cursor={{ fill: 'rgba(99, 102, 241, 0.08)' }}
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={{ color: '#F8FAFC' }}
+                  contentStyle={tooltipStyle}
+                  itemStyle={itemStyle}
                   formatter={(value: unknown, _name, item) => {
                     if (value === null || value === undefined) return ['Unavailable', 'Risk Score'];
                     const lvl = (item?.payload as { riskLevel?: string })?.riskLevel || '';
@@ -209,7 +222,7 @@ export function StudentProfileCharts({
                         ? '#F59E0B'
                         : entry.riskLevel === 'Low Risk'
                         ? '#22C55E'
-                        : '#334155';
+                        : emptyFill;
                     return <Cell key={entry.label} fill={fill} />;
                   })}
                 </Bar>
@@ -220,12 +233,12 @@ export function StudentProfileCharts({
       </div>
 
       {/* 4. Subject-Wise Marks Analysis (Selected Semester) */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
         <div className="mb-4">
-          <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             4. Subject-Wise Marks Analysis — Semester {selectedSemester}
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
             Internal Assessment (CIE / 50) vs External Examination (SEE / 50) for selected semester.
           </p>
         </div>
@@ -237,15 +250,15 @@ export function StudentProfileCharts({
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={subjectMarksData} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
-                <XAxis dataKey="code" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={{ stroke: '#1E293B' }} tickLine={false} />
-                <YAxis domain={[0, 50]} tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="code" tick={{ fill: tick, fontSize: 11 }} axisLine={{ stroke: grid }} tickLine={false} />
+                <YAxis domain={[0, 50]} tick={{ fill: tickMuted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   cursor={{ fill: 'rgba(99, 102, 241, 0.08)' }}
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={{ color: '#F8FAFC' }}
+                  contentStyle={tooltipStyle}
+                  itemStyle={itemStyle}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px', color: '#94A3B8' }} />
+                <Legend wrapperStyle={{ fontSize: '11px', color: tick }} />
                 <Bar
                   dataKey="internal"
                   name="Internal (CIE / 50)"
@@ -267,12 +280,12 @@ export function StudentProfileCharts({
       </div>
 
       {/* 5. Semester-Wise Attendance (%) */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
         <div className="mb-4">
-          <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             5. Semester-Wise Attendance (%)
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
             Attendance percentage per semester against the 75% VTU exam eligibility threshold.
           </p>
         </div>
@@ -282,13 +295,13 @@ export function StudentProfileCharts({
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={timelineData} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={{ stroke: '#1E293B' }} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: tick, fontSize: 11 }} axisLine={{ stroke: grid }} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fill: tickMuted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   cursor={{ fill: 'rgba(34, 211, 238, 0.08)' }}
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={{ color: '#F8FAFC' }}
+                  contentStyle={tooltipStyle}
+                  itemStyle={itemStyle}
                   formatter={(value: unknown) =>
                     value === null || value === undefined ? 'Not Available' : `${value}%`
                   }
@@ -300,10 +313,10 @@ export function StudentProfileCharts({
                       key={entry.label}
                       fill={
                         entry.attendance === null
-                          ? '#334155'
+                          ? emptyFill
                           : entry.attendance < 75
                           ? '#EF4444'
-                          : '#22D3EE'
+                          : cyan
                       }
                     />
                   ))}
@@ -315,12 +328,12 @@ export function StudentProfileCharts({
       </div>
 
       {/* 6. Backlog Progression Across Semesters */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5">
         <div className="mb-4">
-          <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             6. Backlog Progression Across Semesters
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
             Count of failed/backlog subjects recorded in each semester (Sem 1–8).
           </p>
         </div>
@@ -330,13 +343,13 @@ export function StudentProfileCharts({
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={timelineData} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={{ stroke: '#1E293B' }} tickLine={false} />
-                <YAxis allowDecimals={false} domain={[0, 'dataMax + 1']} tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: tick, fontSize: 11 }} axisLine={{ stroke: grid }} tickLine={false} />
+                <YAxis allowDecimals={false} domain={[0, 'dataMax + 1']} tick={{ fill: tickMuted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   cursor={{ fill: 'rgba(99, 102, 241, 0.08)' }}
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={{ color: '#F8FAFC' }}
+                  contentStyle={tooltipStyle}
+                  itemStyle={itemStyle}
                   formatter={(value: unknown) =>
                     value === null || value === undefined ? 'Not Available' : `${value} backlog(s)`
                   }
@@ -347,7 +360,7 @@ export function StudentProfileCharts({
                       key={entry.label}
                       fill={
                         entry.backlogs === null
-                          ? '#334155'
+                          ? emptyFill
                           : entry.backlogs > 0
                           ? '#EF4444'
                           : '#22C55E'

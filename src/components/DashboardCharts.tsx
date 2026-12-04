@@ -20,6 +20,7 @@ import {
   YAxis,
   ZAxis,
 } from 'recharts';
+import { useTheme } from '../context/ThemeContext';
 import type {
   AttendancePerformancePoint,
   RiskDistributionPoint,
@@ -28,14 +29,32 @@ import type {
   SubjectPassRatePoint,
 } from '../utils/analyticsEngine';
 
-const DARK_TOOLTIP_STYLE = {
-  backgroundColor: '#162238',
-  border: '1px solid #334155',
-  borderRadius: '10px',
-  color: '#F8FAFC',
-  fontSize: '12px',
-  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5)',
-};
+function useChartColors() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  return {
+    isDark,
+    grid: isDark ? '#1E293B' : '#E2E8F0',
+    tick: isDark ? '#94A3B8' : '#475569',
+    tickMuted: '#64748B',
+    cyan: isDark ? '#22D3EE' : '#0891B2',
+    surfaceStroke: isDark ? '#111B2E' : '#FFFFFF',
+    dotStroke: isDark ? '#080D1A' : '#FFFFFF',
+    activeDotStroke: isDark ? '#F8FAFC' : '#0F172A',
+    tooltipStyle: {
+      backgroundColor: isDark ? '#162238' : '#FFFFFF',
+      border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
+      borderRadius: '10px',
+      color: isDark ? '#F8FAFC' : '#0F172A',
+      fontSize: '12px',
+      boxShadow: isDark
+        ? '0 10px 25px -5px rgba(0, 0, 0, 0.5)'
+        : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
+    },
+    tooltipItemStyle: { color: isDark ? '#F8FAFC' : '#0F172A' },
+    legendStyle: { fontSize: '12px', paddingTop: '8px', color: isDark ? '#94A3B8' : '#475569' },
+  };
+}
 
 function ChartCard({
   title,
@@ -49,20 +68,20 @@ function ChartCard({
   empty?: boolean;
 }) {
   return (
-    <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5 flex flex-col">
+    <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 flex flex-col transition-colors">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             {title}
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">{subtitle}</p>
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">{subtitle}</p>
         </div>
         <span className="text-[11px] font-mono text-[#64748B] whitespace-nowrap shrink-0">
           DEMO DATA
         </span>
       </div>
       {empty ? (
-        <div className="h-64 flex items-center justify-center text-xs text-[#64748B] border border-dashed border-slate-800 rounded-xl bg-[#0D1424]/50">
+        <div className="h-64 flex items-center justify-center text-xs text-[#64748B] border border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424]/50">
           No records match the active filter combination.
         </div>
       ) : (
@@ -80,6 +99,7 @@ export function SectionComparisonChart({
   title?: string;
 }) {
   const hasData = data.some((d) => d.studentCount > 0);
+  const c = useChartColors();
 
   return (
     <ChartCard
@@ -89,25 +109,25 @@ export function SectionComparisonChart({
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={c.grid} vertical={false} />
           <XAxis
             dataKey="section"
-            tick={{ fontSize: 12, fill: '#94A3B8' }}
-            axisLine={{ stroke: '#1E293B' }}
+            tick={{ fontSize: 12, fill: c.tick }}
+            axisLine={{ stroke: c.grid }}
             tickLine={false}
           />
           <YAxis
             domain={[0, 10]}
-            tick={{ fontSize: 11, fill: '#64748B' }}
+            tick={{ fontSize: 11, fill: c.tickMuted }}
             axisLine={false}
             tickLine={false}
           />
           <Tooltip
             cursor={{ fill: 'rgba(99, 102, 241, 0.08)' }}
-            contentStyle={DARK_TOOLTIP_STYLE}
-            itemStyle={{ color: '#F8FAFC' }}
+            contentStyle={c.tooltipStyle}
+            itemStyle={c.tooltipItemStyle}
           />
-          <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px', color: '#94A3B8' }} />
+          <Legend wrapperStyle={c.legendStyle} />
           <Bar dataKey="avgSgpa" name="Avg SGPA" fill="#3B82F6" radius={[5, 5, 0, 0]} maxBarSize={36} />
           <Bar dataKey="avgCgpa" name="Avg CGPA" fill="#6366F1" radius={[5, 5, 0, 0]} maxBarSize={36} />
         </BarChart>
@@ -123,6 +143,8 @@ export function SemesterSgpaChart({
   data: SemesterTrendPoint[];
   title?: string;
 }) {
+  const c = useChartColors();
+
   return (
     <ChartCard
       title={title}
@@ -132,33 +154,33 @@ export function SemesterSgpaChart({
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
           <defs>
-            <linearGradient id="sgpaAreaGradDark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#22D3EE" stopOpacity={0.28} />
-              <stop offset="95%" stopColor="#22D3EE" stopOpacity={0.01} />
+            <linearGradient id="sgpaAreaGradTheme" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={c.cyan} stopOpacity={0.28} />
+              <stop offset="95%" stopColor={c.cyan} stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={c.grid} vertical={false} />
           <XAxis
             dataKey="semester"
-            tick={{ fontSize: 12, fill: '#94A3B8' }}
-            axisLine={{ stroke: '#1E293B' }}
+            tick={{ fontSize: 12, fill: c.tick }}
+            axisLine={{ stroke: c.grid }}
             tickLine={false}
           />
           <YAxis
             domain={[5, 10]}
-            tick={{ fontSize: 11, fill: '#64748B' }}
+            tick={{ fontSize: 11, fill: c.tickMuted }}
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip contentStyle={DARK_TOOLTIP_STYLE} itemStyle={{ color: '#F8FAFC' }} />
+          <Tooltip contentStyle={c.tooltipStyle} itemStyle={c.tooltipItemStyle} />
           <Area
             type="monotone"
             dataKey="avgSgpa"
             name="Average SGPA"
-            stroke="#22D3EE"
+            stroke={c.cyan}
             strokeWidth={2.5}
-            fill="url(#sgpaAreaGradDark)"
-            activeDot={{ r: 5, fill: '#22D3EE', stroke: '#080D1A', strokeWidth: 2 }}
+            fill="url(#sgpaAreaGradTheme)"
+            activeDot={{ r: 5, fill: c.cyan, stroke: c.dotStroke, strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -172,6 +194,7 @@ export function RiskDistributionChart({
   data: RiskDistributionPoint[];
 }) {
   const total = data.reduce((sum, item) => sum + item.value, 0);
+  const c = useChartColors();
 
   return (
     <ChartCard
@@ -190,14 +213,14 @@ export function RiskDistributionChart({
                 innerRadius={52}
                 outerRadius={78}
                 paddingAngle={3}
-                stroke="#111B2E"
+                stroke={c.surfaceStroke}
                 strokeWidth={2}
               >
                 {data.map((entry) => (
                   <Cell key={entry.name} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={DARK_TOOLTIP_STYLE} itemStyle={{ color: '#F8FAFC' }} />
+              <Tooltip contentStyle={c.tooltipStyle} itemStyle={c.tooltipItemStyle} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -206,16 +229,16 @@ export function RiskDistributionChart({
           {data.map((item) => (
             <div
               key={item.name}
-              className="flex items-center justify-between text-xs border-b border-slate-800/80 pb-2.5 last:border-b-0"
+              className="flex items-center justify-between text-xs border-b border-slate-200 dark:border-slate-800/80 pb-2.5 last:border-b-0"
             >
               <div className="flex items-center gap-2.5">
                 <span
                   className="w-2.5 h-2.5 rounded-sm shrink-0"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="font-medium text-[#94A3B8]">{item.name}</span>
+                <span className="font-medium text-[#475569] dark:text-[#94A3B8]">{item.name}</span>
               </div>
-              <div className="font-mono tabular-nums text-[#F8FAFC]">
+              <div className="font-mono tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                 <span className="font-semibold">{item.value}</span>
                 <span className="text-[#64748B] ml-1.5">({item.percentage}%)</span>
               </div>
@@ -243,6 +266,7 @@ export function AttendanceVsPerformanceChart({
   data: AttendancePerformancePoint[];
 }) {
   const [viewMode, setViewMode] = useState<'bands' | 'scatter'>('bands');
+  const c = useChartColors();
 
   const lowRisk = data.filter((d) => d.riskLevel === 'Low Risk');
   const modRisk = data.filter((d) => d.riskLevel === 'Moderate Risk');
@@ -276,27 +300,27 @@ export function AttendanceVsPerformanceChart({
   }, [data]);
 
   return (
-    <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5 flex flex-col">
+    <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 flex flex-col transition-colors">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
+          <h3 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Attendance vs Academic Performance
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
             {viewMode === 'bands'
               ? 'Mean SGPA trend & student risk distribution across VTU attendance bands (75% threshold)'
               : 'Individual student attendance % plotted against current SGPA (VTU 75% threshold)'}
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl bg-[#0D1424] border border-slate-800 p-0.5 shrink-0">
+        <div className="inline-flex rounded-xl bg-[#F1F5F9] dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-0.5 shrink-0">
           <button
             type="button"
             onClick={() => setViewMode('bands')}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               viewMode === 'bands'
                 ? 'bg-[#6366F1] text-white'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
             }`}
           >
             Band Trend
@@ -307,7 +331,7 @@ export function AttendanceVsPerformanceChart({
             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               viewMode === 'scatter'
                 ? 'bg-[#6366F1] text-white'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
             }`}
           >
             Scatter
@@ -316,23 +340,23 @@ export function AttendanceVsPerformanceChart({
       </div>
 
       {data.length === 0 ? (
-        <div className="h-64 flex items-center justify-center text-xs text-[#64748B] border border-dashed border-slate-800 rounded-xl bg-[#0D1424]/50">
+        <div className="h-64 flex items-center justify-center text-xs text-[#64748B] border border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424]/50">
           No records match the active filter combination.
         </div>
       ) : viewMode === 'bands' ? (
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={bandData} margin={{ top: 10, right: 8, left: -16, bottom: 2 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={c.grid} vertical={false} />
               <XAxis
                 dataKey="band"
-                tick={{ fontSize: 12, fill: '#94A3B8' }}
-                axisLine={{ stroke: '#1E293B' }}
+                tick={{ fontSize: 12, fill: c.tick }}
+                axisLine={{ stroke: c.grid }}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="students"
-                tick={{ fontSize: 11, fill: '#64748B' }}
+                tick={{ fontSize: 11, fill: c.tickMuted }}
                 axisLine={false}
                 tickLine={false}
                 allowDecimals={false}
@@ -341,20 +365,20 @@ export function AttendanceVsPerformanceChart({
                 yAxisId="sgpa"
                 orientation="right"
                 domain={[4, 10]}
-                tick={{ fontSize: 11, fill: '#22D3EE' }}
+                tick={{ fontSize: 11, fill: c.cyan }}
                 axisLine={false}
                 tickLine={false}
               />
               <ReferenceLine
                 x="75–84%"
                 yAxisId="students"
-                stroke="#22D3EE"
+                stroke={c.cyan}
                 strokeDasharray="4 4"
-                strokeOpacity={0.5}
+                strokeOpacity={0.6}
                 label={{
                   value: '75% VTU Min →',
                   position: 'top',
-                  fill: '#22D3EE',
+                  fill: c.cyan,
                   fontSize: 10,
                 }}
               />
@@ -364,26 +388,26 @@ export function AttendanceVsPerformanceChart({
                   if (!active || !payload?.length) return null;
                   const pt = payload[0].payload as AttendanceBandPoint;
                   return (
-                    <div className="bg-[#162238] border border-slate-700 text-[#F8FAFC] text-xs rounded-xl px-3.5 py-2.5 shadow-xl space-y-1">
+                    <div className="bg-white dark:bg-[#162238] border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC] text-xs rounded-xl px-3.5 py-2.5 shadow-xl space-y-1">
                       <div className="flex items-center justify-between gap-4">
                         <span className="font-semibold">Attendance {pt.band}</span>
-                        <span className="text-[11px] font-mono text-[#94A3B8]">
+                        <span className="text-[11px] font-mono text-[#475569] dark:text-[#94A3B8]">
                           {pt.thresholdZone}
                         </span>
                       </div>
-                      <p className="font-mono tabular-nums text-[#22D3EE]">
+                      <p className="font-mono tabular-nums text-[#0891B2] dark:text-[#22D3EE]">
                         Avg SGPA: {pt.avgSgpa !== null ? pt.avgSgpa.toFixed(2) : 'N/A'}
                       </p>
-                      <div className="pt-1 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-[11px] font-mono tabular-nums">
-                        <span className="text-[#22C55E]">Low: {pt.lowRisk}</span>
-                        <span className="text-[#F59E0B]">Mod: {pt.moderateRisk}</span>
-                        <span className="text-[#EF4444]">High: {pt.highRisk}</span>
+                      <div className="pt-1 border-t border-slate-200 dark:border-slate-700/70 grid grid-cols-3 gap-2 text-[11px] font-mono tabular-nums">
+                        <span className="text-[#15803D] dark:text-[#22C55E]">Low: {pt.lowRisk}</span>
+                        <span className="text-[#B45309] dark:text-[#F59E0B]">Mod: {pt.moderateRisk}</span>
+                        <span className="text-[#DC2626] dark:text-[#EF4444]">High: {pt.highRisk}</span>
                       </div>
                     </div>
                   );
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px', color: '#94A3B8' }} />
+              <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px', color: c.tick }} />
               <Bar
                 yAxisId="students"
                 dataKey="lowRisk"
@@ -417,11 +441,11 @@ export function AttendanceVsPerformanceChart({
                 type="monotone"
                 dataKey="avgSgpa"
                 name="Avg SGPA"
-                stroke="#22D3EE"
+                stroke={c.cyan}
                 strokeWidth={2.5}
                 connectNulls
-                dot={{ r: 4.5, fill: '#22D3EE', stroke: '#080D1A', strokeWidth: 1.5 }}
-                activeDot={{ r: 6, fill: '#22D3EE', stroke: '#F8FAFC', strokeWidth: 2 }}
+                dot={{ r: 4.5, fill: c.cyan, stroke: c.dotStroke, strokeWidth: 1.5 }}
+                activeDot={{ r: 6, fill: c.cyan, stroke: c.activeDotStroke, strokeWidth: 2 }}
               />
             </ComposedChart>
           </ResponsiveContainer>
@@ -430,22 +454,22 @@ export function AttendanceVsPerformanceChart({
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 10, right: 14, left: -16, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={c.grid} />
               <XAxis
                 type="number"
                 dataKey="attendance"
                 name="Attendance"
                 unit="%"
                 domain={[50, 100]}
-                tick={{ fontSize: 11, fill: '#94A3B8' }}
-                axisLine={{ stroke: '#1E293B' }}
+                tick={{ fontSize: 11, fill: c.tick }}
+                axisLine={{ stroke: c.grid }}
               />
               <YAxis
                 type="number"
                 dataKey="sgpa"
                 name="SGPA"
                 domain={[4, 10]}
-                tick={{ fontSize: 11, fill: '#64748B' }}
+                tick={{ fontSize: 11, fill: c.tickMuted }}
                 axisLine={false}
               />
               <ZAxis range={[45, 45]} />
@@ -456,25 +480,25 @@ export function AttendanceVsPerformanceChart({
                 label={{ value: '75% Min', position: 'insideTopRight', fill: '#EF4444', fontSize: 10 }}
               />
               <Tooltip
-                cursor={{ strokeDasharray: '3 3', stroke: '#475569' }}
+                cursor={{ strokeDasharray: '3 3', stroke: '#64748B' }}
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;
                   const point = payload[0].payload as AttendancePerformancePoint;
                   return (
-                    <div className="bg-[#162238] border border-slate-700 text-[#F8FAFC] text-xs rounded-xl px-3 py-2 shadow-xl">
+                    <div className="bg-white dark:bg-[#162238] border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC] text-xs rounded-xl px-3 py-2 shadow-xl">
                       <p className="font-semibold">{point.name}</p>
-                      <p className="text-[#94A3B8] font-mono text-[11px]">
+                      <p className="text-[#475569] dark:text-[#94A3B8] font-mono text-[11px]">
                         {point.usn} · Sec {point.section}
                       </p>
                       <p className="mt-1 tabular-nums">
-                        Attendance: <span className="font-semibold text-[#22D3EE]">{point.attendance}%</span> · SGPA:{' '}
-                        <span className="font-semibold text-[#818CF8]">{point.sgpa}</span>
+                        Attendance: <span className="font-semibold text-[#0891B2] dark:text-[#22D3EE]">{point.attendance}%</span> · SGPA:{' '}
+                        <span className="font-semibold text-[#4F46E5] dark:text-[#818CF8]">{point.sgpa}</span>
                       </p>
                     </div>
                   );
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px', color: '#94A3B8' }} />
+              <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px', color: c.tick }} />
               <Scatter name="Low Risk" data={lowRisk} fill="#22C55E" fillOpacity={0.8} />
               <Scatter name="Moderate Risk" data={modRisk} fill="#F59E0B" fillOpacity={0.88} />
               <Scatter name="High Risk" data={highRisk} fill="#EF4444" fillOpacity={0.92} />
@@ -491,6 +515,8 @@ export function SubjectPassRateChart({
 }: {
   data: SubjectPassRatePoint[];
 }) {
+  const c = useChartColors();
+
   return (
     <ChartCard
       title="Subject-Wise Pass Percentage"
@@ -499,17 +525,17 @@ export function SubjectPassRateChart({
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={c.grid} vertical={false} />
           <XAxis
             dataKey="shortName"
-            tick={{ fontSize: 11, fill: '#94A3B8' }}
-            axisLine={{ stroke: '#1E293B' }}
+            tick={{ fontSize: 11, fill: c.tick }}
+            axisLine={{ stroke: c.grid }}
             tickLine={false}
           />
           <YAxis
             domain={[0, 100]}
             unit="%"
-            tick={{ fontSize: 11, fill: '#64748B' }}
+            tick={{ fontSize: 11, fill: c.tickMuted }}
             axisLine={false}
             tickLine={false}
           />
@@ -519,13 +545,13 @@ export function SubjectPassRateChart({
               if (!active || !payload?.length) return null;
               const sub = payload[0].payload as SubjectPassRatePoint;
               return (
-                <div className="bg-[#162238] border border-slate-700 text-[#F8FAFC] text-xs rounded-xl px-3 py-2 shadow-xl">
+                <div className="bg-white dark:bg-[#162238] border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC] text-xs rounded-xl px-3 py-2 shadow-xl">
                   <p className="font-semibold">
                     {sub.code} — {sub.name}
                   </p>
-                  <p className="mt-1 tabular-nums text-[#94A3B8]">
-                    Pass Rate: <span className="font-semibold text-[#22C55E]">{sub.passRate}%</span> · Avg Marks:{' '}
-                    <span className="font-semibold text-[#F8FAFC]">{sub.avgMarks}</span>
+                  <p className="mt-1 tabular-nums text-[#475569] dark:text-[#94A3B8]">
+                    Pass Rate: <span className="font-semibold text-[#15803D] dark:text-[#22C55E]">{sub.passRate}%</span> · Avg Marks:{' '}
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{sub.avgMarks}</span>
                   </p>
                 </div>
               );
@@ -544,6 +570,8 @@ export function SectionAttendanceOverviewChart({
   data: SectionComparisonPoint[];
 }) {
   const hasData = data.some((d) => d.studentCount > 0);
+  const c = useChartColors();
+
   return (
     <ChartCard
       title="Section Attendance Overview"
@@ -552,30 +580,30 @@ export function SectionAttendanceOverviewChart({
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={c.grid} vertical={false} />
           <XAxis
             dataKey="section"
-            tick={{ fontSize: 12, fill: '#94A3B8' }}
-            axisLine={{ stroke: '#1E293B' }}
+            tick={{ fontSize: 12, fill: c.tick }}
+            axisLine={{ stroke: c.grid }}
             tickLine={false}
           />
           <YAxis
             domain={[0, 100]}
             unit="%"
-            tick={{ fontSize: 11, fill: '#64748B' }}
+            tick={{ fontSize: 11, fill: c.tickMuted }}
             axisLine={false}
             tickLine={false}
           />
           <Tooltip
             cursor={{ fill: 'rgba(34, 211, 238, 0.08)' }}
-            contentStyle={DARK_TOOLTIP_STYLE}
-            itemStyle={{ color: '#F8FAFC' }}
+            contentStyle={c.tooltipStyle}
+            itemStyle={c.tooltipItemStyle}
           />
-          <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px', color: '#94A3B8' }} />
+          <Legend wrapperStyle={c.legendStyle} />
           <Bar
             dataKey="avgAttendance"
             name="Avg Attendance %"
-            fill="#22D3EE"
+            fill={c.cyan}
             radius={[5, 5, 0, 0]}
             maxBarSize={36}
           />

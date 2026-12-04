@@ -296,12 +296,12 @@ export function StudentManagementModule({
   return (
     <div className="space-y-5">
       {/* Header & Action Toolbar */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-xs dark:shadow-none">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+          <h2 className="font-display text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
             Student Management
           </h2>
-          <p className="text-xs text-[#94A3B8] mt-1">
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
             {isAdmin
               ? 'Register, import, edit, safely archive, or remove students from spreadsheets with full audit history.'
               : `Viewing students in your assigned section(s): ${availableSections.join(', ')}. Archival and deletion are restricted to Administrators.`}
@@ -312,9 +312,9 @@ export function StudentManagementModule({
           <button
             type="button"
             onClick={downloadStudentTemplateCsv}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#F8FAFC] hover:bg-[#1E2D4A] transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] transition-colors whitespace-nowrap cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#22D3EE]" />
+            <Download className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#22D3EE]" />
             Download CSV Template
           </button>
 
@@ -323,16 +323,16 @@ export function StudentManagementModule({
               <button
                 type="button"
                 onClick={() => setImportModalOpen(true)}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#F8FAFC] hover:bg-[#1E2D4A] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5 text-[#818CF8]" />
+                <Upload className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8]" />
                 Import Students
               </button>
 
               <button
                 type="button"
                 onClick={() => setRemoveDbModalOpen(true)}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 text-xs font-medium text-[#EF4444] hover:bg-[#EF4444]/20 transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 text-xs font-medium text-[#DC2626] dark:text-[#EF4444] hover:bg-[#EF4444]/20 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <UserMinus className="w-3.5 h-3.5" />
                 Remove Student
@@ -355,17 +355,17 @@ export function StudentManagementModule({
       {statusBanner && (
         <div
           role="status"
-          className="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-emerald-200"
+          className="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-emerald-700 dark:text-emerald-200"
         >
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#22C55E] shrink-0" />
             <span>{statusBanner}</span>
           </div>
           <button
             type="button"
             onClick={() => setStatusBanner(null)}
             aria-label="Dismiss notification"
-            className="text-emerald-300 hover:text-white cursor-pointer"
+            className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-950 dark:hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -375,18 +375,18 @@ export function StudentManagementModule({
       {firestoreError && (
         <div
           role="alert"
-          className="bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-2xl px-4 py-3 flex items-start gap-2.5 text-xs text-red-200"
+          className="bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-2xl px-4 py-3 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-200"
         >
-          <AlertCircle className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 text-[#DC2626] dark:text-[#EF4444] shrink-0 mt-0.5" />
           <span>{firestoreError}</span>
         </div>
       )}
 
       {/* Navigation Tabs + Search & Filters */}
-      <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl p-4 space-y-4">
+      <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 space-y-4 shadow-xs dark:shadow-none">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           <div
-            className="flex flex-wrap items-center gap-1 p-1 bg-[#0D1424] border border-slate-800 rounded-xl self-start"
+            className="flex flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 rounded-xl self-start"
             role="tablist"
             aria-label="Student management workspace tabs"
           >
@@ -397,8 +397,8 @@ export function StudentManagementModule({
               onClick={() => setActiveTab('active')}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'active'
-                  ? 'bg-[#162238] text-[#F8FAFC] border border-slate-700'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] border border-transparent'
+                  ? 'bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] border border-slate-300 dark:border-slate-700 shadow-xs dark:shadow-none'
+                  : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] border border-transparent'
               }`}
             >
               Active Students ({activeStudents.length})
@@ -413,11 +413,11 @@ export function StudentManagementModule({
                   onClick={() => setActiveTab('file-remove')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === 'file-remove'
-                      ? 'bg-[#162238] text-[#F8FAFC] border border-slate-700'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC] border border-transparent'
+                      ? 'bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] border border-slate-300 dark:border-slate-700 shadow-xs dark:shadow-none'
+                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] border border-transparent'
                   }`}
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#818CF8]" />
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8]" />
                   Remove from File
                 </button>
 
@@ -428,11 +428,11 @@ export function StudentManagementModule({
                   onClick={() => setActiveTab('archived')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === 'archived'
-                      ? 'bg-[#162238] text-[#F8FAFC] border border-slate-700'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC] border border-transparent'
+                      ? 'bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] border border-slate-300 dark:border-slate-700 shadow-xs dark:shadow-none'
+                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] border border-transparent'
                   }`}
                 >
-                  <Archive className="w-3.5 h-3.5 text-[#F59E0B]" />
+                  <Archive className="w-3.5 h-3.5 text-[#B45309] dark:text-[#F59E0B]" />
                   Archived ({archivedStudents.length})
                 </button>
 
@@ -443,11 +443,11 @@ export function StudentManagementModule({
                   onClick={() => setActiveTab('audit')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === 'audit'
-                      ? 'bg-[#162238] text-[#F8FAFC] border border-slate-700'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC] border border-transparent'
+                      ? 'bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] border border-slate-300 dark:border-slate-700 shadow-xs dark:shadow-none'
+                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] border border-transparent'
                   }`}
                 >
-                  <History className="w-3.5 h-3.5 text-[#22D3EE]" />
+                  <History className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#22D3EE]" />
                   Audit Log ({auditLogs.length})
                 </button>
               </>
@@ -460,8 +460,8 @@ export function StudentManagementModule({
               onClick={() => setActiveTab('demo')}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'demo'
-                  ? 'bg-[#162238] text-[#F8FAFC] border border-slate-700'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] border border-transparent'
+                  ? 'bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] border border-slate-300 dark:border-slate-700 shadow-xs dark:shadow-none'
+                  : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] border border-transparent'
               }`}
             >
               Demo Students · DEMO DATA ({scopedDemoStudents.length})
@@ -478,7 +478,7 @@ export function StudentManagementModule({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by USN or name..."
                   aria-label="Search students by USN or name"
-                  className="w-full sm:w-56 h-9 pl-8 pr-3 text-xs border border-slate-700/80 rounded-xl bg-[#0D1424] text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
+                  className="w-full sm:w-56 h-9 pl-8 pr-3 text-xs border border-slate-300 dark:border-slate-700/80 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
                 />
               </div>
 
@@ -490,7 +490,7 @@ export function StudentManagementModule({
                       setSemesterFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))
                     }
                     aria-label="Filter by semester"
-                    className="h-9 px-3 text-xs font-medium border border-slate-700/80 rounded-xl bg-[#0D1424] text-[#F8FAFC]"
+                    className="h-9 px-3 text-xs font-medium border border-slate-300 dark:border-slate-700/80 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC]"
                   >
                     <option value="all">All Semesters (1–8)</option>
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
@@ -504,7 +504,7 @@ export function StudentManagementModule({
                     value={sectionFilter}
                     onChange={(e) => setSectionFilter(e.target.value as SectionCode | 'all')}
                     aria-label="Filter by section"
-                    className="h-9 px-3 text-xs font-medium border border-slate-700/80 rounded-xl bg-[#0D1424] text-[#F8FAFC]"
+                    className="h-9 px-3 text-xs font-medium border border-slate-300 dark:border-slate-700/80 rounded-xl bg-[#F8FAFC] dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC]"
                   >
                     <option value="all">
                       {availableSections.length === 3
@@ -528,9 +528,9 @@ export function StudentManagementModule({
                     setSemesterFilter('all');
                     setSectionFilter('all');
                   }}
-                  className="h-9 px-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#F8FAFC] bg-[#162238] border border-slate-700 hover:bg-[#1E2D4A] rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+                  className="h-9 px-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] bg-[#F8FAFC] dark:bg-[#162238] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1E2D4A] rounded-xl transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#22D3EE]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#22D3EE]" />
                   Reset
                 </button>
               )}
@@ -544,19 +544,19 @@ export function StudentManagementModule({
 
       {/* TAB CONTENT: TABLES */}
       {activeTab !== 'file-remove' && (
-        <div className="bg-[#111B2E] border border-slate-800/80 rounded-2xl overflow-hidden">
+        <div className="bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800/80 rounded-2xl overflow-hidden shadow-xs dark:shadow-none">
           {activeTab === 'active' && (
             loadingFirestore ? (
-              <div className="p-12 flex items-center justify-center gap-2.5 text-xs text-[#94A3B8]">
+              <div className="p-12 flex items-center justify-center gap-2.5 text-xs text-[#475569] dark:text-[#94A3B8]">
                 <Loader2 className="w-4 h-4 animate-spin text-[#6366F1]" />
                 <span>Loading active students from Cloud Firestore...</span>
               </div>
             ) : activeStudents.length === 0 ? (
               <div className="p-12 text-center max-w-md mx-auto space-y-3">
-                <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
+                <h3 className="font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                   No active students in Firestore
                 </h3>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                   {isAdmin
                     ? 'Add a student manually, import a validated Excel/CSV roster, or inspect the synthetic DEMO DATA tab.'
                     : 'No active real students are currently registered in your assigned sections.'}
@@ -575,7 +575,7 @@ export function StudentManagementModule({
                       <button
                         type="button"
                         onClick={() => setImportModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#F8FAFC] hover:bg-[#1E2D4A] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] cursor-pointer"
                       >
                         <Upload className="w-3.5 h-3.5" />
                         Import Students
@@ -585,21 +585,21 @@ export function StudentManagementModule({
                   <button
                     type="button"
                     onClick={() => setActiveTab('demo')}
-                    className="px-4 py-2 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#F8FAFC] hover:bg-[#1E2D4A] cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] cursor-pointer"
                   >
                     View Demo Students
                   </button>
                 </div>
               </div>
             ) : filteredActive.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#94A3B8]">
+              <div className="p-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No active students match your current search or filters.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                    <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">USN</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Student Name</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Email</th>
@@ -610,28 +610,28 @@ export function StudentManagementModule({
                       <th className="py-3 px-4 font-semibold text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                     {visibleActive.map((stu) => (
-                      <tr key={stu.usn} className="hover:bg-[#162238]/70 transition-colors">
-                        <td className="py-3 px-4 font-mono font-semibold text-[#818CF8] whitespace-nowrap">
+                      <tr key={stu.usn} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70 transition-colors">
+                        <td className="py-3 px-4 font-mono font-semibold text-[#4F46E5] dark:text-[#818CF8] whitespace-nowrap">
                           {stu.usn}
                         </td>
-                        <td className="py-3 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                        <td className="py-3 px-4 font-medium text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
                           {stu.name}
                         </td>
-                        <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           {stu.email}
                         </td>
-                        <td className="py-3 px-4 font-mono tabular-nums text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono tabular-nums text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           {stu.phone}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8]">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-[#475569] dark:text-[#94A3B8]">
                           {stu.admissionYear}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-[#F8FAFC]">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                           {stu.currentSemester}
                         </td>
-                        <td className="py-3 px-4 text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           Section {stu.section}
                         </td>
                         <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -640,7 +640,7 @@ export function StudentManagementModule({
                               <button
                                 type="button"
                                 onClick={() => onOpenAcademicProfile(stu)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#6366F1]/35 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#818CF8] font-semibold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#6366F1]/35 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#4F46E5] dark:text-[#818CF8] font-semibold transition-colors cursor-pointer"
                               >
                                 <GraduationCap className="w-3.5 h-3.5" />
                                 <span>Profile</span>
@@ -649,7 +649,7 @@ export function StudentManagementModule({
                             <button
                               type="button"
                               onClick={() => setViewingRegistered(stu)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#162238] hover:bg-[#1E2D4A] text-[#F8FAFC] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] text-[#0F172A] dark:text-[#F8FAFC] transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View</span>
@@ -659,7 +659,7 @@ export function StudentManagementModule({
                                 <button
                                   type="button"
                                   onClick={() => handleOpenEdit(stu)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#162238] hover:bg-[#1E2D4A] text-[#F8FAFC] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] text-[#0F172A] dark:text-[#F8FAFC] transition-colors cursor-pointer"
                                 >
                                   <Pencil className="w-3.5 h-3.5" />
                                   <span>Edit</span>
@@ -667,7 +667,7 @@ export function StudentManagementModule({
                                 <button
                                   type="button"
                                   onClick={() => setArchivingStudent(stu)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 text-[#EF4444] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 text-[#DC2626] dark:text-[#EF4444] transition-colors cursor-pointer"
                                 >
                                   <UserMinus className="w-3.5 h-3.5" />
                                   <span>Remove</span>
@@ -686,14 +686,14 @@ export function StudentManagementModule({
 
           {activeTab === 'archived' && isAdmin && (
             filteredArchived.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#94A3B8]">
+              <div className="p-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No archived student records found. Removed students appear here safely with historical academic records intact.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                    <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">USN</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Student Name</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Sem · Sec</th>
@@ -702,19 +702,19 @@ export function StudentManagementModule({
                       <th className="py-3 px-4 font-semibold text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                     {visibleArchived.map((stu) => (
-                      <tr key={stu.usn} className="hover:bg-[#162238]/70">
-                        <td className="py-3 px-4 font-mono font-semibold text-[#F59E0B] whitespace-nowrap">
+                      <tr key={stu.usn} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70">
+                        <td className="py-3 px-4 font-mono font-semibold text-[#B45309] dark:text-[#F59E0B] whitespace-nowrap">
                           {stu.usn}
                         </td>
-                        <td className="py-3 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                        <td className="py-3 px-4 font-medium text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
                           {stu.name}
                         </td>
-                        <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           Sem {stu.currentSemester} · Sec {stu.section}
                         </td>
-                        <td className="py-3 px-4 text-[#94A3B8] max-w-xs truncate">
+                        <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8] max-w-xs truncate">
                           {stu.archiveReason || 'Archived by administrator'}
                         </td>
                         <td className="py-3 px-4 font-mono text-[#64748B] whitespace-nowrap">
@@ -726,7 +726,7 @@ export function StudentManagementModule({
                               <button
                                 type="button"
                                 onClick={() => onOpenAcademicProfile(stu)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#6366F1]/35 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#818CF8] font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#6366F1]/35 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#4F46E5] dark:text-[#818CF8] font-semibold cursor-pointer"
                               >
                                 <GraduationCap className="w-3.5 h-3.5" />
                                 Profile
@@ -735,7 +735,7 @@ export function StudentManagementModule({
                             <button
                               type="button"
                               onClick={() => setViewingRegistered(stu)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#162238] hover:bg-[#1E2D4A] text-[#F8FAFC] cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] text-[#0F172A] dark:text-[#F8FAFC] cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               View
@@ -743,7 +743,7 @@ export function StudentManagementModule({
                             <button
                               type="button"
                               onClick={() => setRestoringStudent(stu)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#22C55E]/35 bg-[#22C55E]/15 hover:bg-[#22C55E]/25 text-[#22C55E] font-semibold cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#22C55E]/35 bg-[#22C55E]/15 hover:bg-[#22C55E]/25 text-[#15803D] dark:text-[#22C55E] font-semibold cursor-pointer"
                             >
                               <RotateCcw className="w-3.5 h-3.5" />
                               Restore
@@ -760,14 +760,14 @@ export function StudentManagementModule({
 
           {activeTab === 'audit' && isAdmin && (
             filteredLogs.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#94A3B8]">
+              <div className="p-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No audit log entries recorded yet. Student archival, restoration, and import actions are tracked here.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                    <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Date &amp; Time</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">USN</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Student</th>
@@ -776,33 +776,33 @@ export function StudentManagementModule({
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Reason</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                     {visibleLogs.map((log) => (
-                      <tr key={log.id} className="hover:bg-[#162238]/70">
+                      <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70">
                         <td className="py-3 px-4 font-mono text-[#64748B] whitespace-nowrap">
                           {formatFirestoreTimestamp(log.createdAt)}
                         </td>
-                        <td className="py-3 px-4 font-mono font-semibold text-[#818CF8] whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono font-semibold text-[#4F46E5] dark:text-[#818CF8] whitespace-nowrap">
                           {log.usn}
                         </td>
-                        <td className="py-3 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                        <td className="py-3 px-4 font-medium text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
                           {log.studentName}
                         </td>
                         <td
                           className={`py-3 px-4 font-mono font-semibold uppercase whitespace-nowrap ${
                             log.action === 'archived'
-                              ? 'text-[#EF4444]'
+                              ? 'text-[#DC2626] dark:text-[#EF4444]'
                               : log.action === 'restored'
-                              ? 'text-[#22C55E]'
-                              : 'text-[#22D3EE]'
+                              ? 'text-[#15803D] dark:text-[#22C55E]'
+                              : 'text-[#0891B2] dark:text-[#22D3EE]'
                           }`}
                         >
                           {log.action}
                         </td>
-                        <td className="py-3 px-4 text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           {log.adminName} ({log.adminEmail})
                         </td>
-                        <td className="py-3 px-4 text-[#94A3B8] max-w-xs truncate">
+                        <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8] max-w-xs truncate">
                           {log.reason}
                         </td>
                       </tr>
@@ -815,14 +815,14 @@ export function StudentManagementModule({
 
           {activeTab === 'demo' && (
             filteredDemo.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#94A3B8]">
+              <div className="p-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No demo students match your current search or filters.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0D1424] border-b border-slate-800 text-[#94A3B8]">
+                    <tr className="bg-[#F8FAFC] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">USN</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Student Name</th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">Branch / Scheme</th>
@@ -834,30 +834,30 @@ export function StudentManagementModule({
                       <th className="py-3 px-4 font-semibold text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                     {visibleDemo.map((stu) => (
-                      <tr key={stu.id} className="hover:bg-[#162238]/70 transition-colors">
-                        <td className="py-3 px-4 font-mono font-semibold text-[#3B82F6] whitespace-nowrap">
+                      <tr key={stu.id} className="hover:bg-slate-50 dark:hover:bg-[#162238]/70 transition-colors">
+                        <td className="py-3 px-4 font-mono font-semibold text-[#2563EB] dark:text-[#3B82F6] whitespace-nowrap">
                           {stu.usn}
                         </td>
-                        <td className="py-3 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                        <td className="py-3 px-4 font-medium text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
                           {stu.name}
                         </td>
-                        <td className="py-3 px-4 text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           {stu.branch} · {stu.scheme}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8]">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-[#475569] dark:text-[#94A3B8]">
                           {stu.currentSemester}
                         </td>
-                        <td className="py-3 px-4 text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                           Section {stu.section}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-[#F8FAFC]">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                           {stu.cgpa.toFixed(2)}
                         </td>
                         <td
                           className={`py-3 px-4 text-right font-mono tabular-nums ${
-                            stu.attendance < 75 ? 'text-[#EF4444] font-semibold' : 'text-[#94A3B8]'
+                            stu.attendance < 75 ? 'text-[#DC2626] dark:text-[#EF4444] font-semibold' : 'text-[#475569] dark:text-[#94A3B8]'
                           }`}
                         >
                           {stu.attendance}%
@@ -871,7 +871,7 @@ export function StudentManagementModule({
                               <button
                                 type="button"
                                 onClick={() => onOpenDemoProfile(stu)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#6366F1]/35 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#818CF8] font-semibold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#6366F1]/35 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#4F46E5] dark:text-[#818CF8] font-semibold transition-colors cursor-pointer"
                               >
                                 <GraduationCap className="w-3.5 h-3.5" />
                                 <span>Profile</span>
@@ -880,7 +880,7 @@ export function StudentManagementModule({
                             <button
                               type="button"
                               onClick={() => setViewingDemo(stu)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#162238] hover:bg-[#1E2D4A] text-[#F8FAFC] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] text-[#0F172A] dark:text-[#F8FAFC] transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View</span>
@@ -897,7 +897,7 @@ export function StudentManagementModule({
 
           {/* Pagination */}
           {activeListLength > 0 && (
-            <div className="px-5 py-3 border-t border-slate-800/80 bg-[#0D1424]/70 flex flex-wrap items-center justify-between gap-3 text-xs text-[#94A3B8]">
+            <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800/80 bg-[#F8FAFC] dark:bg-[#0D1424]/70 flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569] dark:text-[#94A3B8]">
               <span className="font-mono tabular-nums">
                 Showing {(safePage - 1) * PAGE_SIZE + 1}–
                 {Math.min(safePage * PAGE_SIZE, activeListLength)} of {activeListLength} · Page{' '}
@@ -908,7 +908,7 @@ export function StudentManagementModule({
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#162238] text-[#F8FAFC] hover:bg-[#1E2D4A] disabled:opacity-40 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   Prev
@@ -917,7 +917,7 @@ export function StudentManagementModule({
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#162238] text-[#F8FAFC] hover:bg-[#1E2D4A] disabled:opacity-40 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   Next
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -931,24 +931,24 @@ export function StudentManagementModule({
       {/* Restore Confirmation Dialog */}
       {restoringStudent && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040711]/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-[#040711]/75 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md bg-[#111B2E] border border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+          <div className="w-full max-w-md bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
               Restore Archived Student?
             </h3>
-            <p className="text-xs text-[#94A3B8] leading-relaxed">
-              Restore <span className="font-semibold text-[#F8FAFC]">{restoringStudent.name}</span> (
-              <span className="font-mono text-[#818CF8]">{restoringStudent.usn}</span>) back to Active Students? Historical academic records remain preserved and this restoration will be logged.
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              Restore <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{restoringStudent.name}</span> (
+              <span className="font-mono text-[#4F46E5] dark:text-[#818CF8]">{restoringStudent.usn}</span>) back to Active Students? Historical academic records remain preserved and this restoration will be logged.
             </p>
             <div className="flex items-center justify-end gap-2.5 pt-2">
               <button
                 type="button"
                 disabled={restoringBusy}
                 onClick={() => setRestoringStudent(null)}
-                className="px-4 py-2 rounded-xl border border-slate-700 bg-[#162238] text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E2D4A] cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#162238] text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] cursor-pointer"
               >
                 Cancel
               </button>

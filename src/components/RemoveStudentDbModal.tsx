@@ -75,18 +75,18 @@ export function RemoveStudentDbModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040711]/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-[#040711]/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="remove-db-modal-title"
     >
-      <div className="w-full max-w-2xl bg-[#111B2E] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-        <div className="px-6 py-4 border-b border-slate-800 bg-[#0D1424] flex items-center justify-between">
+      <div className="w-full max-w-2xl bg-white dark:bg-[#111B2E] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0D1424] flex items-center justify-between">
           <div>
-            <h2 id="remove-db-modal-title" className="font-display text-lg font-bold text-[#F8FAFC]">
+            <h2 id="remove-db-modal-title" className="font-display text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
               Remove Student from Database
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
               Search an active student by USN or Name, inspect full details, and safely archive with an audit record.
             </p>
           </div>
@@ -94,7 +94,7 @@ export function RemoveStudentDbModal({
             type="button"
             onClick={resetAndClose}
             aria-label="Close remove student modal"
-            className="p-2 rounded-xl text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#162238] transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-200/60 dark:hover:bg-[#162238] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -103,7 +103,7 @@ export function RemoveStudentDbModal({
         <div className="p-6 overflow-y-auto space-y-5">
           {/* Search Bar */}
           <div>
-            <label htmlFor="remove-search-input" className="block text-xs font-semibold text-[#94A3B8] mb-1.5">
+            <label htmlFor="remove-search-input" className="block text-xs font-semibold text-[#475569] dark:text-[#94A3B8] mb-1.5">
               Search Active Student by USN or Student Name
             </label>
             <div className="relative">
@@ -117,27 +117,27 @@ export function RemoveStudentDbModal({
                   setConfirmStep(false);
                 }}
                 placeholder="Type USN (e.g., 1VT24CS001) or student name..."
-                className="w-full h-10 pl-10 pr-3 text-sm bg-[#0D1424] border border-slate-700/80 rounded-xl text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
+                className="w-full h-10 pl-10 pr-3 text-sm bg-[#F8FAFC] dark:bg-[#0D1424] border border-slate-300 dark:border-slate-700/80 rounded-xl text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40 focus:border-[#6366F1]"
               />
             </div>
           </div>
 
           {/* Search Results List */}
-          <div className="border border-slate-800 rounded-xl overflow-hidden bg-[#0D1424]/50">
-            <div className="px-4 py-2.5 bg-[#0D1424] border-b border-slate-800 flex items-center justify-between text-[11px] font-mono text-[#64748B]">
+          <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-[#F8FAFC] dark:bg-[#0D1424]/50">
+            <div className="px-4 py-2.5 bg-[#F1F5F9] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-[#64748B]">
               <span>MATCHING ACTIVE STUDENTS</span>
               <span>{matches.length} shown</span>
             </div>
             {activeStudents.length === 0 ? (
-              <div className="p-6 text-center text-xs text-[#94A3B8]">
+              <div className="p-6 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No active registered students in Firestore.
               </div>
             ) : matches.length === 0 ? (
-              <div className="p-6 text-center text-xs text-[#94A3B8]">
+              <div className="p-6 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 No active student matches &ldquo;{query}&rdquo;.
               </div>
             ) : (
-              <div className="max-h-48 overflow-y-auto divide-y divide-slate-800/70">
+              <div className="max-h-48 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800/70">
                 {matches.map((stu) => {
                   const isSelected = selectedStudent?.usn === stu.usn;
                   return (
@@ -151,16 +151,16 @@ export function RemoveStudentDbModal({
                         setError(null);
                       }}
                       className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer ${
-                        isSelected ? 'bg-[#6366F1]/15' : 'hover:bg-[#162238]/70'
+                        isSelected ? 'bg-[#6366F1]/12 dark:bg-[#6366F1]/15' : 'hover:bg-slate-100 dark:hover:bg-[#162238]/70'
                       }`}
                     >
                       <div className="min-w-0">
-                        <span className="font-mono font-semibold text-[#818CF8] mr-2.5">
+                        <span className="font-mono font-semibold text-[#4F46E5] dark:text-[#818CF8] mr-2.5">
                           {stu.usn}
                         </span>
-                        <span className="font-medium text-[#F8FAFC]">{stu.name}</span>
+                        <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">{stu.name}</span>
                       </div>
-                      <div className="flex items-center gap-3 shrink-0 text-[#94A3B8] font-mono">
+                      <div className="flex items-center gap-3 shrink-0 text-[#475569] dark:text-[#94A3B8] font-mono">
                         <span>Sem {stu.currentSemester}</span>
                         <span>Sec {stu.section}</span>
                         {isSelected && <CheckCircle2 className="w-4 h-4 text-[#6366F1]" />}
@@ -174,47 +174,47 @@ export function RemoveStudentDbModal({
 
           {/* Complete Selected Student Details */}
           {selectedStudent && (
-            <div className="border border-slate-800 rounded-xl p-5 bg-[#162238] space-y-4">
+            <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-[#F8FAFC] dark:bg-[#162238] space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-mono text-[#818CF8] block">
+                  <span className="text-[11px] font-mono text-[#4F46E5] dark:text-[#818CF8] block">
                     SELECTED STUDENT DETAILS
                   </span>
-                  <h3 className="font-display text-base font-bold text-[#F8FAFC] mt-0.5">
+                  <h3 className="font-display text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
                     {selectedStudent.name} ({selectedStudent.usn})
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-[#22C55E]">Active Record</span>
+                <span className="text-xs font-mono text-[#15803D] dark:text-[#22C55E]">Active Record</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                 <div>
                   <span className="text-[#64748B] block">Email</span>
-                  <span className="font-mono text-[#F8FAFC] break-all">{selectedStudent.email}</span>
+                  <span className="font-mono text-[#0F172A] dark:text-[#F8FAFC] break-all">{selectedStudent.email}</span>
                 </div>
                 <div>
                   <span className="text-[#64748B] block">Phone</span>
-                  <span className="font-mono text-[#F8FAFC]">{selectedStudent.phone}</span>
+                  <span className="font-mono text-[#0F172A] dark:text-[#F8FAFC]">{selectedStudent.phone}</span>
                 </div>
                 <div>
                   <span className="text-[#64748B] block">Branch &amp; Scheme</span>
-                  <span className="text-[#F8FAFC]">
+                  <span className="text-[#0F172A] dark:text-[#F8FAFC]">
                     {selectedStudent.branch} · {selectedStudent.scheme}
                   </span>
                 </div>
                 <div>
                   <span className="text-[#64748B] block">Admission Year</span>
-                  <span className="font-mono text-[#F8FAFC]">{selectedStudent.admissionYear}</span>
+                  <span className="font-mono text-[#0F172A] dark:text-[#F8FAFC]">{selectedStudent.admissionYear}</span>
                 </div>
                 <div>
                   <span className="text-[#64748B] block">Semester &amp; Section</span>
-                  <span className="font-mono text-[#F8FAFC]">
+                  <span className="font-mono text-[#0F172A] dark:text-[#F8FAFC]">
                     Sem {selectedStudent.currentSemester} · Section {selectedStudent.section}
                   </span>
                 </div>
                 <div>
                   <span className="text-[#64748B] block">Academic History</span>
-                  <span className="font-mono text-[#22D3EE]">Preserved on Archive</span>
+                  <span className="font-mono text-[#0891B2] dark:text-[#22D3EE]">Preserved on Archive</span>
                 </div>
               </div>
 
@@ -230,9 +230,9 @@ export function RemoveStudentDbModal({
                   </button>
                 </div>
               ) : (
-                <div className="pt-3 border-t border-slate-700/80 space-y-3">
-                  <div className="flex items-start gap-2.5 text-xs text-amber-200 bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded-xl p-3">
-                    <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-700/80 space-y-3">
+                  <div className="flex items-start gap-2.5 text-xs text-amber-800 dark:text-amber-200 bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded-xl p-3">
+                    <AlertTriangle className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
                     <span>
                       Confirmation required: Archiving removes {selectedStudent.name} from the active student roster and updates dashboard counts while preserving all historical marks, attendance, SGPA, and CGPA.
                     </span>
@@ -241,7 +241,7 @@ export function RemoveStudentDbModal({
                   <div>
                     <label
                       htmlFor="modal-archive-reason"
-                      className="block text-xs font-semibold text-[#94A3B8] mb-1"
+                      className="block text-xs font-semibold text-[#475569] dark:text-[#94A3B8] mb-1"
                     >
                       Archival Reason (Audit Log)
                     </label>
@@ -251,16 +251,16 @@ export function RemoveStudentDbModal({
                       value={reason}
                       maxLength={300}
                       onChange={(e) => setReason(e.target.value)}
-                      className="w-full h-9 px-3 text-xs border border-slate-700 rounded-xl bg-[#0D1424] text-[#F8FAFC]"
+                      className="w-full h-9 px-3 text-xs border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-[#0D1424] text-[#0F172A] dark:text-[#F8FAFC]"
                     />
                   </div>
 
-                  <label className="flex items-start gap-2 text-xs text-[#94A3B8] cursor-pointer">
+                  <label className="flex items-start gap-2 text-xs text-[#475569] dark:text-[#94A3B8] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={confirmedCheck}
                       onChange={(e) => setConfirmedCheck(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-700 bg-[#0D1424] text-[#6366F1]"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1424] text-[#6366F1]"
                     />
                     <span>
                       I confirm archiving {selectedStudent.usn} and recording this action in the administrator audit log.
@@ -268,7 +268,7 @@ export function RemoveStudentDbModal({
                   </label>
 
                   {error && (
-                    <div className="text-xs text-red-200 bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2">
+                    <div className="text-xs text-red-700 dark:text-red-200 bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2">
                       {error}
                     </div>
                   )}
@@ -278,7 +278,7 @@ export function RemoveStudentDbModal({
                       type="button"
                       onClick={() => setConfirmStep(false)}
                       disabled={submitting}
-                      className="px-3.5 py-2 rounded-xl border border-slate-700 bg-[#111B2E] text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111B2E] text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] cursor-pointer"
                     >
                       Back
                     </button>
